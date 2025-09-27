@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arun Kumar Chaudhary - Personal Website</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f9f9f9;
+      color: #333;
+    }
+    header {
+      background: linear-gradient(90deg, #0078d7, #00b4d8);
+      color: white;
+      padding: 30px 20px;
+      text-align: center;
+    }
+    nav {
+      background: #222;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 15px 20px;
+      display: block;
+      transition: background 0.3s;
+    }
+    nav a:hover {
+      background: #444;
+    }
+    .hero {
+      background: #0078d7;
+      color: white;
+      text-align: center;
+      padding: 60px 20px;
+    }
+    .hero img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 4px solid white;
+      margin-bottom: 20px;
+    }
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      padding: 40px 20px;
+    }
+    h2 {
+      color: #0078d7;
+      margin-bottom: 15px;
+    }
+    .skills, .projects {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .skill-box, .project-box {
+      flex: 1 1 300px;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .contact-form {
+      background: white;
+      padding: 25px;
+      margin-top: 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    .contact-form input[type="file"] {
+      border: none;
+      background: #f4f4f4;
+    }
+    .contact-form button {
+      background: #0078d7;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background 0.3s;
+    }
+    .contact-form button:hover {
+      background: #005bb5;
+    }
+    footer {
+      background: #0078d7;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <h1>Arun Kumar Chaudhary</h1>
+    <p>🌐 Web Developer | Designer | Tech Enthusiast</p>
+  </header>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <a href="#">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <img src="https://via.placeholder.com/150" alt="Arun Kumar Chaudhary">
+    <h1>Hello, I’m Arun 👋</h1>
+    <p>Welcome to my personal website. Here you’ll know about me, my work, and how to contact me.</p>
+  </section>
+
+  <!-- ABOUT -->
+  <div class="container" id="about">
+    <h2>About Me</h2>
+    <p>I am Arun Kumar Chaudhary, a passionate web developer who loves building modern, responsive, 
+    and user-friendly websites. With skills in design and development, I aim to create digital solutions 
+    that are impactful and effective.</p>
+  </div>
+
+  <!-- SKILLS -->
+  <div class="container" id="skills">
+    <h2>My Skills</h2>
+    <div class="skills">
+      <div class="skill-box">
+        <h3>💻 Web Development</h3>
+        <p>HTML, CSS, JavaScript, PHP, MySQL</p>
+      </div>
+      <div class="skill-box">
+        <h3>🎨 Web Design</h3>
+        <p>UI/UX Design, Responsive Layouts, Figma</p>
+      </div>
+      <div class="skill-box">
+        <h3>⚙️ Tools</h3>
+        <p>Git, VS Code, Photoshop, WordPress</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <div class="container" id="projects">
+    <h2>My Projects</h2>
+    <div class="projects">
+      <div class="project-box">
+        <h3>🌐 Portfolio Website</h3>
+        <p>A modern responsive personal portfolio site.</p>
+      </div>
+      <div class="project-box">
+        <h3>🛒 E-commerce Site</h3>
+        <p>Online shopping website with cart and payment gateway.</p>
+      </div>
+      <div class="project-box">
+        <h3>📊 Data Dashboard</h3>
+        <p>A dashboard for managing and visualizing data.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="container" id="contact">
+    <h2>Contact Me</h2>
+    <div class="contact-form">
+      <form>
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea rows="5" placeholder="Your Message"></textarea>
+        
+        <!-- Upload Resume or File -->
+        <label><b>Upload File:</b></label>
+        <input type="file" accept=".pdf,.doc,.jpg,.png">
+
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2025 Arun Kumar Chaudhary | All Rights Reserved</p>
+  </footer>
+
+</body>
+</html>
+<!-- CONTACT -->
+<div class="container" id="contact">
+  <h2>Contact Me</h2>
+  <div class="contact-form">
+    <!-- enctype is IMPORTANT for file uploads -->
+    <form action="sendmail.php" method="POST" enctype="multipart/form-data">
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <textarea name="message" rows="5" placeholder="Your Message"></textarea>
+      
+      <!-- File Upload Option -->
+      <label><b>Upload File:</b></label>
+      <input type="file" name="file" accept=".pdf,.doc,.docx,.jpg,.png" required>
+      
+      <button type="submit">Send Message</button>
+    </form>
+  </div>
+</div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Arun Kumar Chaudhary</title>
+  <style>
+    
