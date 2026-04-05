@@ -2,231 +2,502 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Arun Kumar Chaudhary - Personal Website</title>
+  <title>My Download Hub - Master Pro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
-    body {
-      font-family: "Segoe UI", Tahoma, sans-serif;
-      margin: 0;
-      padding: 0;
-      background: #f9f9f9;
-      color: #333;
-    }
+    /* --- 1. ORIGINAL HEADER & BODY (NO CHANGES) --- */
+    body { font-family: Arial, sans-serif; margin: 0; background: #f4f4f4; scroll-behavior: smooth; }
+
     header {
-      background: linear-gradient(90deg, #0078d7, #00b4d8);
-      color: white;
-      padding: 30px 20px;
-      text-align: center;
+      background: linear-gradient(-45deg, #1c2b3a, #2c3e50, #1abc9c, #2c3e50, #1c2b3a);
+      background-size: 400% 400%;
+      animation: gradientShine 15s ease infinite;
+      color: #fff; padding: 30px 20px; text-align: center;
+      border-bottom: 2px solid #16a085; box-shadow: 0 5px 15px rgba(0,0,0,0.2);
     }
-    nav {
-      background: #222;
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
+
+    @keyframes gradientShine { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+    header h1 {
+      font-family: 'Poppins', sans-serif; margin: 0 0 5px 0; font-size: 2.8em;
+      text-transform: uppercase; letter-spacing: 2px; color: #00ffff;
+      text-shadow: 0 0 8px rgba(0, 255, 255, 0.6);
     }
-    nav a {
-      color: white;
-      text-decoration: none;
-      padding: 15px 20px;
-      display: block;
-      transition: background 0.3s;
+
+    /* --- 2. NAVIGATION --- */
+    nav { background: #e0e0e0; display: flex; justify-content: center; border-bottom: 1px solid #ccc; flex-wrap: wrap; position: sticky; top: 0; z-index: 1000; }
+    
+    nav a { 
+      color: #333; padding: 12px 18px; text-decoration: none; font-weight: bold; font-size: 0.85em;
+      border-right: 1px solid #ccc; background: linear-gradient(to bottom, #f9f9f9 0%, #e0e0e0 100%);
+      display: flex; align-items: center; transition: all 0.3s ease;
     }
-    nav a:hover {
-      background: #444;
+
+    nav a:hover { background: #dcdcdc; }
+
+    .active-link { 
+      background: linear-gradient(to bottom, #1abc9c 0%, #16a085 100%) !important; 
+      color: #fff !important; 
     }
-    .hero {
-      background: #0078d7;
-      color: white;
-      text-align: center;
-      padding: 60px 20px;
-    }
-    .hero img {
-      width: 150px;
-      height: 150px;
-      border-radius: 50%;
-      border: 4px solid white;
-      margin-bottom: 20px;
-    }
-    .container {
-      max-width: 1000px;
-      margin: auto;
-      padding: 40px 20px;
-    }
-    h2 {
-      color: #0078d7;
-      margin-bottom: 15px;
-    }
-    .skills, .projects {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-    .skill-box, .project-box {
-      flex: 1 1 300px;
-      background: white;
-      padding: 20px;
-      border-radius: 10px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    }
-    .contact-form {
-      background: white;
-      padding: 25px;
-      margin-top: 30px;
-      border-radius: 10px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-    }
-    .contact-form input,
-    .contact-form textarea {
-      width: 100%;
-      padding: 12px;
-      margin: 8px 0;
-      border: 1px solid #ccc;
-      border-radius: 6px;
-    }
-    .contact-form input[type="file"] {
-      border: none;
-      background: #f4f4f4;
-    }
-    .contact-form button {
-      background: #0078d7;
-      color: white;
-      padding: 12px 20px;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-      margin-top: 10px;
-      transition: background 0.3s;
-    }
-    .contact-form button:hover {
-      background: #005bb5;
-    }
-    footer {
-      background: #0078d7;
-      color: white;
-      text-align: center;
-      padding: 20px;
-      margin-top: 40px;
-    }
+
+    .nav-auth-btn { background: linear-gradient(to bottom, #e11d48 0%, #991b1b 100%) !important; color: white !important; cursor: pointer; border-right: none !important; }
+
+    /* Search Bar Integration */
+    .search-container { background: #fff; padding: 10px; display: flex; justify-content: center; border-bottom: 1px solid #ddd; }
+    .search-box { width: 100%; max-width: 600px; position: relative; }
+    .search-box input { width: 100%; padding: 10px 40px 10px 15px; border-radius: 25px; border: 2px solid #1abc9c; outline: none; font-size: 14px; }
+
+    /* Ticker */
+    .ticker { background: #1abc9c; color: #fff; overflow: hidden; white-space: nowrap; padding: 10px; font-size: 14px; }
+    .ticker span { display: inline-block; padding-left: 100%; animation: scroll 25s linear infinite; }
+    .ticker a { color: #fff; text-decoration: none; margin-right: 40px; font-weight: bold; }
+    @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+
+    /* --- 3. LAYOUT --- */
+    .container { display: grid; grid-template-columns: 3fr 1.2fr; gap: 20px; max-width: 1200px; margin: 20px auto; padding: 0 20px; min-height: 100vh; }
+    @media (max-width: 850px) { .container { grid-template-columns: 1fr; } }
+
+    /* Auth UI */
+    #authSection { display: none; max-width: 400px; margin: 20px auto; background: #fff; padding: 30px; border-radius: 12px; border: 2px solid #1abc9c; box-shadow: 0 10px 30px rgba(0,0,0,0.1); text-align: center; }
+    .auth-box input { width: 100%; padding: 12px; margin: 10px 0; border-radius: 8px; border: 1px solid #ddd; outline: none; box-sizing: border-box; }
+
+    /* Post Cards */
+    .card { background: #fff; border-radius: 12px; margin-bottom: 25px; padding: 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); border: 1px solid #eee; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .user-info { display: flex; align-items: center; gap: 10px; }
+    .user-img { width: 45px; height: 45px; border-radius: 50%; object-fit: cover; border: 2px solid #1abc9c; }
+    .card-media { width: 100%; border-radius: 10px; margin-top: 12px; }
+
+    /* Verified Badge Style */
+    .verified-badge { color: #1abc9c; font-size: 14px; margin-left: 4px; }
+
+    /* Status Dot */
+    .status-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-left: 5px; border: 1px solid #fff; }
+    .online { background: #2ecc71; box-shadow: 0 0 5px #2ecc71; }
+    .offline { background: #bdc3c7; }
+
+    /* Actions */
+    .actions { display: flex; gap: 20px; padding: 10px 0; border-top: 1px solid #f0f0f0; margin-top: 15px; }
+    .action-btn { background: none; border: none; cursor: pointer; font-weight: 600; color: #555; display: flex; align-items: center; gap: 6px; transition: 0.2s; }
+
+    /* Comment Section */
+    .comment-area { background: #f8f9fa; border-radius: 8px; padding: 12px; margin-top: 12px; }
+    .comment-item { font-size: 13px; padding: 6px 0; border-bottom: 1px solid #eee; color: #333; }
+    .comment-input-box { display: flex; gap: 8px; margin-top: 12px; }
+    .comment-input-box input { flex: 1; padding: 8px 15px; border-radius: 20px; border: 1px solid #ddd; outline: none; font-size: 13px; }
+
+    /* Sidebar */
+    .sidebar-box { background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); height: auto; margin-bottom: 20px; }
+    .user-list-item { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #f0f0f0; font-size: 13px; justify-content: space-between; }
+    .user-list-img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
+    .user-meta { display: flex; align-items: center; gap: 8px; }
+    .admin-controls button { font-size: 10px; padding: 2px 6px; cursor: pointer; border-radius: 4px; border: none; font-weight: bold; }
+    .ban-btn { background: #e74c3c; color: white; }
+    .unban-btn { background: #2ecc71; color: white; }
+
+    /* Footer */
+    footer { background: #2c3e50; color: #fff; padding: 40px 20px; text-align: center; margin-top: 50px; border-top: 5px solid #1abc9c; }
+    footer a { color: #1abc9c; text-decoration: none; margin: 0 10px; font-size: 14px; }
+
+    /* Iframe Styling */
+    #frameContainer { display: none; width: 100%; height: 800px; margin-bottom: 25px; }
+    #contentFrame { width: 100%; height: 100%; border: 2px solid #1abc9c; border-radius: 12px; background: white; }
   </style>
 </head>
 <body>
 
-  <!-- HEADER -->
   <header>
-    <h1>Arun Kumar Chaudhary</h1>
-    <p>🌐 Web Developer | Designer | Tech Enthusiast</p>
+    <h1>My Download Hub</h1>
+    <p>Premium Software & Direct Download Community</p>
   </header>
 
-  <!-- NAVIGATION -->
-  <nav>
-    <a href="#">Home</a>
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
+  <nav id="mainNav">
+    <a href="#" class="active-link" onclick="showFeed(this)">🏠 Home</a>
+    <a href="https://ekantipur.com/" target="contentFrame" onclick="openIframe(this)">Operating Systems</a>
+    <a href="#" target="contentFrame" onclick="openIframe(this)">Antivirus</a>
+    <a href="#" target="contentFrame" onclick="openIframe(this)">Multimedia</a>
+    <a href="#" target="contentFrame" onclick="openIframe(this)">Graphic Design</a>
+    <a href="#" target="contentFrame" onclick="openIframe(this)">Office Tools</a>
+    <a href="#" target="contentFrame" onclick="openIframe(this)">Video Editing</a>
+    <a href="#" target="contentFrame" onclick="openIframe(this)">Drivers</a>
+    <a href="#" class="nav-auth-btn" id="authBtn" onclick="toggleAuthUI()">Login / Signup</a>
   </nav>
 
-  <!-- HERO -->
-  <section class="hero">
-    <img src="https://via.placeholder.com/150" alt="Arun Kumar Chaudhary">
-    <h1>Hello, I’m Arun 👋</h1>
-    <p>Welcome to my personal website. Here you’ll know about me, my work, and how to contact me.</p>
-  </section>
-
-  <!-- ABOUT -->
-  <div class="container" id="about">
-    <h2>About Me</h2>
-    <p>I am Arun Kumar Chaudhary, a passionate web developer who loves building modern, responsive, 
-    and user-friendly websites. With skills in design and development, I aim to create digital solutions 
-    that are impactful and effective.</p>
-  </div>
-
-  <!-- SKILLS -->
-  <div class="container" id="skills">
-    <h2>My Skills</h2>
-    <div class="skills">
-      <div class="skill-box">
-        <h3>💻 Web Development</h3>
-        <p>HTML, CSS, JavaScript, PHP, MySQL</p>
-      </div>
-      <div class="skill-box">
-        <h3>🎨 Web Design</h3>
-        <p>UI/UX Design, Responsive Layouts, Figma</p>
-      </div>
-      <div class="skill-box">
-        <h3>⚙️ Tools</h3>
-        <p>Git, VS Code, Photoshop, WordPress</p>
-      </div>
+  <div class="search-container">
+    <div class="search-box">
+      <input type="text" id="postSearch" placeholder="Search software by name..." oninput="handleSearch()">
     </div>
   </div>
 
-  <!-- PROJECTS -->
-  <div class="container" id="projects">
-    <h2>My Projects</h2>
-    <div class="projects">
-      <div class="project-box">
-        <h3>🌐 Portfolio Website</h3>
-        <p>A modern responsive personal portfolio site.</p>
-      </div>
-      <div class="project-box">
-        <h3>🛒 E-commerce Site</h3>
-        <p>Online shopping website with cart and payment gateway.</p>
-      </div>
-      <div class="project-box">
-        <h3>📊 Data Dashboard</h3>
-        <p>A dashboard for managing and visualizing data.</p>
-      </div>
+  <div class="ticker">
+    <span>
+      <a href="#">🚀 New: Adobe Master Collection 2026</a>
+      <a href="#">🔥 Windows 11 Enterprise 24H2</a>
+      <a href="#">🛡️ ESET Smart Security Premium</a>
+    </span>
+  </div>
+
+  <div id="authSection" class="auth-box">
+    <div id="loginForm">
+      <h2 style="color:#1abc9c">Login</h2>
+      <input type="email" id="lEmail" placeholder="Email Address">
+      <input type="password" id="lPass" placeholder="Password">
+      <button onclick="handleLogin()" style="width:100%; padding:12px; background:#1abc9c; color:white; border:none; border-radius:8px; cursor:pointer; font-weight:bold;">Access Hub</button>
+      <p style="font-size:12px; margin-top:15px; cursor:pointer;" onclick="switchAuth('signup')">Don't have an account? Create one</p>
+    </div>
+    <div id="signupForm" style="display:none;">
+      <h2 style="color:#1abc9c">Register</h2>
+      <input type="text" id="sName" placeholder="Your Name">
+      <input type="email" id="sEmail" placeholder="Email Address">
+      <input type="password" id="sPass" placeholder="Password">
+      <button onclick="handleSignup()" style="width:100%; padding:12px; background:#1abc9c; color:white; border:none; border-radius:8px; cursor:pointer; font-weight:bold;">Sign Up</button>
+      <p style="font-size:12px; margin-top:15px; cursor:pointer;" onclick="switchAuth('login')">Already a member? Login</p>
     </div>
   </div>
 
-  <!-- CONTACT -->
-  <div class="container" id="contact">
-    <h2>Contact Me</h2>
-    <div class="contact-form">
-      <form>
-        <input type="text" placeholder="Your Name" required>
-        <input type="email" placeholder="Your Email" required>
-        <textarea rows="5" placeholder="Your Message"></textarea>
-        
-        <!-- Upload Resume or File -->
-        <label><b>Upload File:</b></label>
-        <input type="file" accept=".pdf,.doc,.jpg,.png">
+  <div class="container">
+    <main>
+      <div id="adminBox" style="display:none; background:#fff; padding:20px; border-radius:12px; border:1px dashed #1abc9c; margin-bottom:25px;">
+        <textarea id="postText" placeholder="Describe the software or update..." style="width:100%; height:80px; border:1px solid #eee; padding:10px; border-radius:8px; outline:none; resize:none;"></textarea>
+        <img id="imgPrev" style="width:100px; border-radius:8px; margin:10px 0; display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <label style="cursor:pointer; color:#1abc9c; font-weight:bold;">📷 Attach Photo <input type="file" id="photoInput" hidden accept="image/*"></label>
+          <button onclick="savePost()" style="background:#1abc9c; color:white; border:none; padding:10px 25px; border-radius:8px; cursor:pointer; font-weight:bold;">Publish</button>
+        </div>
+      </div>
 
-        <button type="submit">Send Message</button>
-      </form>
-    </div>
+      <div id="frameContainer">
+        <iframe id="contentFrame" name="contentFrame"></iframe>
+        <button onclick="closeFrame()" style="margin-top:10px; padding:10px 20px; background:#e74c3c; color:white; border:none; border-radius:8px; cursor:pointer; font-weight:bold;">← Back to Software Feed</button>
+      </div>
+
+      <div id="feed"></div>
+    </main>
+
+    <aside>
+      <div class="sidebar-box" id="profileBox" style="display:none; text-align:center;">
+        <label for="profilePicInput">
+          <img id="userAvatar" class="user-img" src="https://cdn-icons-png.flaticon.com/512/149/149071.png" style="width:80px; height:80px; cursor:pointer; margin-bottom:10px; object-fit: cover;">
+        </label>
+        <input type="file" id="profilePicInput" hidden accept="image/*">
+        <h4 id="userNameDisplay" style="margin:0;"></h4>
+        <p id="userStatusTag" style="font-size:11px; color:#1abc9c; font-weight:bold; letter-spacing:1px; margin-top:5px;">VERIFIED MEMBER <span class="verified-badge">✔</span></p>
+      </div>
+
+      <div class="sidebar-box">
+        <h4 style="border-bottom:2px solid #1abc9c; padding-bottom:5px;">Registered Members (<span id="userCount">0</span>)</h4>
+        <div id="registeredUsersList" style="max-height: 300px; overflow-y: auto;"></div>
+      </div>
+
+      <div class="sidebar-box">
+        <h4 style="border-bottom:2px solid #1abc9c; padding-bottom:5px;">Top Downloads</h4>
+        <ul style="list-style:none; padding:0; font-size:13px; line-height:2.2;">
+          <li>✅ IDM 6.42 Build 25</li>
+          <li>✅ Adobe Photoshop 2026</li>
+          <li>✅ Windows 10/11 Activator</li>
+          <li>✅ MS Office 2024</li>
+        </ul>
+      </div>
+    </aside>
   </div>
 
-  <!-- FOOTER -->
   <footer>
-    <p>&copy; 2025 Arun Kumar Chaudhary | All Rights Reserved</p>
+    <div style="font-weight:bold; font-size:1.4em; margin-bottom:10px; color:#1abc9c;">My Download Hub</div>
+    <p>Safe, Fast, and Direct Downloads for the Community.</p>
+    <div style="margin:20px 0;">
+      <a href="#">About Us</a> | <a href="#">DMCA</a> | <a href="#">Contact</a> | <a href="#">Privacy Policy</a>
+    </div>
+    <p style="font-size:12px; color:#7f8c8d;">&copy; 2026 My Download Hub - Empowering your PC.</p>
   </footer>
 
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+    import { getDatabase, ref, push, onValue, remove, runTransaction, set, update, get, onDisconnect, query, limitToLast } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBCbPz_BHj_T3SmBjln9E8nXeNMsnRe9VA",
+      authDomain: "vehicledata-750dc.firebaseapp.com",
+      databaseURL: "https://vehicledata-750dc-default-rtdb.firebaseio.com",
+      projectId: "vehicledata-750dc"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+    const ADMIN_EMAIL = "admin@gmail.com";
+
+    let currentUser = null;
+    let postImageBase64 = "";
+    let allPostsData = [];
+
+    // --- Iframe Logic (New) ---
+    window.openIframe = (el) => {
+        setActive(el);
+        document.getElementById('feed').style.display = 'none';
+        document.getElementById('adminBox').style.display = 'none';
+        document.getElementById('frameContainer').style.display = 'block';
+    };
+
+    window.showFeed = (el) => {
+        setActive(el);
+        document.getElementById('frameContainer').style.display = 'none';
+        document.getElementById('feed').style.display = 'block';
+        if(currentUser && currentUser.email === ADMIN_EMAIL) {
+            document.getElementById('adminBox').style.display = 'block';
+        }
+    };
+
+    window.closeFrame = () => {
+        const homeBtn = document.querySelector('#mainNav a:first-child');
+        showFeed(homeBtn);
+    };
+
+    const compressImg = (b64, w = 600) => {
+      return new Promise(res => {
+        const i = new Image(); i.src = b64;
+        i.onload = () => {
+          const c = document.createElement('canvas');
+          const s = w / i.width;
+          c.width = w; c.height = i.height * s;
+          const ctx = c.getContext('2d');
+          ctx.drawImage(i, 0, 0, c.width, c.height);
+          res(c.toDataURL('image/jpeg', 0.7));
+        };
+      });
+    };
+
+    window.setActive = (el) => {
+      document.querySelectorAll('#mainNav a').forEach(a => a.classList.remove('active-link'));
+      el.classList.add('active-link');
+    };
+
+    window.toggleAuthUI = () => {
+      if(currentUser) {
+         if(confirm("Logout garna chahannuhuncha?")) {
+             update(ref(db, `users/${currentUser.uid}`), { online: false });
+             signOut(auth);
+         }
+      } else {
+        const s = document.getElementById('authSection');
+        s.style.display = (s.style.display === 'block' ? 'none' : 'block');
+      }
+    };
+
+    window.switchAuth = (m) => {
+      document.getElementById('loginForm').style.display = m==='login'?'block':'none';
+      document.getElementById('signupForm').style.display = m==='signup'?'block':'none';
+    };
+
+    window.handleLogin = () => {
+      const e = document.getElementById('lEmail').value, p = document.getElementById('lPass').value;
+      if(!e || !p) return alert("Email ra Password halnuhos.");
+      signInWithEmailAndPassword(auth, e, p).catch(err => alert("Error: " + err.message));
+    };
+
+    window.handleSignup = async () => {
+      const n = document.getElementById('sName').value, e = document.getElementById('sEmail').value, p = document.getElementById('sPass').value;
+      if(!n || !e || !p) return alert("Sabhai field bharnuhos.");
+      try {
+        const r = await createUserWithEmailAndPassword(auth, e, p);
+        await updateProfile(r.user, { displayName: n });
+        await set(ref(db, `users/${r.user.uid}`), { 
+            name: n, 
+            email: e,
+            avatar: "https://cdn-icons-png.flaticon.com/512/149/149071.png",
+            verified: true,
+            isBanned: false,
+            online: true
+        });
+        alert("Account safalata purwak khuliyo!");
+      } catch(err) { alert(err.message); }
+    };
+
+    onAuthStateChanged(auth, async (u) => {
+      currentUser = u;
+      const b = document.getElementById('authBtn');
+      if(u) {
+        const userRef = ref(db, `users/${u.uid}`);
+        update(userRef, { online: true });
+        onDisconnect(userRef).update({ online: false });
+
+        onValue(userRef, (snap) => {
+          const userData = snap.val();
+          if(userData) {
+            if(userData.isBanned) {
+              alert("Tapai ko account block gariyeko chha!");
+              signOut(auth);
+              return;
+            }
+            document.getElementById('userNameDisplay').innerHTML = `${userData.name} <span class="status-dot online"></span>`;
+            document.getElementById('userAvatar').src = userData.avatar;
+          }
+        });
+
+        b.innerText = "Logout (" + (u.displayName ? u.displayName.split(' ')[0] : 'User') + ")";
+        document.getElementById('authSection').style.display = 'none';
+        document.getElementById('profileBox').style.display = 'block';
+        document.getElementById('adminBox').style.display = (u.email === ADMIN_EMAIL ? 'block' : 'none');
+        
+        fetchPosts();
+        fetchUsers();
+      } else {
+        b.innerText = "Login / Signup";
+        document.getElementById('profileBox').style.display = 'none';
+        document.getElementById('adminBox').style.display = 'none';
+        document.getElementById('feed').innerHTML = "<p style='text-align:center; padding:40px;'>Kripaya content herna login garnuhos.</p>";
+        fetchUsers(); 
+      }
+    });
+
+    function fetchUsers() {
+        onValue(ref(db, 'users'), (snap) => {
+            const list = document.getElementById('registeredUsersList');
+            const countSpan = document.getElementById('userCount');
+            list.innerHTML = "";
+            const data = snap.val();
+            if(data) {
+                const keys = Object.keys(data);
+                countSpan.innerText = keys.length;
+                keys.forEach(uid => {
+                    const u = data[uid];
+                    const isAdminAction = (currentUser && currentUser.email === ADMIN_EMAIL && u.email !== ADMIN_EMAIL);
+                    const statusClass = u.online ? 'online' : 'offline';
+                    
+                    list.innerHTML += `
+                        <div class="user-list-item">
+                            <div class="user-meta">
+                                <img src="${u.avatar}" class="user-list-img">
+                                <span style="${u.isBanned ? 'text-decoration: line-through; color: red;' : ''}">
+                                  ${u.name} ${u.verified ? '<span class="verified-badge">✔</span>' : ''}
+                                  <span class="status-dot ${statusClass}"></span>
+                                </span>
+                            </div>
+                            <div class="admin-controls">
+                                ${isAdminAction ? (u.isBanned ? 
+                                    `<button class="unban-btn" onclick="window.toggleBan('${uid}', false)">UNBAN</button>` : 
+                                    `<button class="ban-btn" onclick="window.toggleBan('${uid}', true)">BAN</button>`) : ''}
+                            </div>
+                        </div>`;
+                });
+            }
+        });
+    }
+
+    window.toggleBan = (uid, status) => {
+        if(confirm(status ? "Ban garne?" : "Unban garne?")) {
+            update(ref(db, `users/${uid}`), { isBanned: status });
+        }
+    };
+
+    window.savePost = async () => {
+      const t = document.getElementById('postText').value;
+      if(!t && !postImageBase64) return;
+      const snap = await get(ref(db, `users/${currentUser.uid}`));
+      const uData = snap.val();
+      push(ref(db, 'posts'), {
+        author: uData.name,
+        avatar: uData.avatar,
+        text: t,
+        image: postImageBase64,
+        likes: 0,
+        time: Date.now()
+      }).then(() => {
+        document.getElementById('postText').value = "";
+        document.getElementById('imgPrev').style.display = 'none';
+        postImageBase64 = "";
+      });
+    };
+
+    function fetchPosts() {
+      onValue(ref(db, 'posts'), (snap) => {
+        const data = snap.val();
+        if(data) {
+            allPostsData = Object.keys(data).map(key => ({ id: key, ...data[key] })).reverse();
+            renderPosts(allPostsData);
+        }
+      });
+    }
+
+    window.handleSearch = () => {
+        const queryStr = document.getElementById('postSearch').value.toLowerCase();
+        const filtered = allPostsData.filter(p => p.text.toLowerCase().includes(queryStr));
+        renderPosts(filtered);
+    };
+
+    function renderPosts(posts) {
+        const feed = document.getElementById('feed');
+        feed.innerHTML = posts.length ? "" : "<p style='text-align:center; padding:20px;'>Software not found.</p>";
+        posts.forEach(p => {
+            const pid = p.id;
+            const cCount = p.comments ? Object.keys(p.comments).length : 0;
+            const div = document.createElement('div');
+            div.className = 'card';
+            div.innerHTML = `
+              <div class="card-header">
+                <div class="user-info">
+                    <img src="${p.avatar}" class="user-img">
+                    <b>${p.author} <span class="verified-badge">✔</span></b>
+                </div>
+                ${(currentUser && currentUser.email === ADMIN_EMAIL ? `<button onclick="window.delP('${pid}')" style="border:none; background:none; cursor:pointer;">🗑️</button>` : '')}
+              </div>
+              <p>${p.text}</p>
+              ${p.image ? `<img src="${p.image}" class="card-media">` : ''}
+              <div class="actions">
+                <button class="action-btn" onclick="window.lkP('${pid}')">❤️ ${p.likes || 0}</button>
+                <span class="action-btn">💬 ${cCount} Comments</span>
+              </div>
+              <div class="comment-area">
+                <div id="clist-${pid}"></div>
+                <div class="comment-input-box">
+                  <input type="text" id="cinp-${pid}" placeholder="Write a comment...">
+                  <button onclick="window.adC('${pid}')" style="background:#1abc9c; color:white; border:none; border-radius:50%; width:30px; height:30px; cursor:pointer;">➤</button>
+                </div>
+              </div>`;
+            feed.appendChild(div);
+            if(p.comments) {
+              const list = document.getElementById(`clist-${pid}`);
+              Object.keys(p.comments).forEach(cid => {
+                const c = p.comments[cid];
+                list.innerHTML += `<div class="comment-item"><b>${c.user}:</b> ${c.text}</div>`;
+              });
+            }
+        });
+    }
+
+    window.lkP = (id) => {
+        if(!currentUser) return alert("Like garna login garnuhos.");
+        runTransaction(ref(db, `posts/${id}/likes`), c => (c || 0) + 1);
+    }
+    window.delP = (id) => { if(confirm("Post delete garne?")) remove(ref(db, `posts/${id}`)); };
+    window.adC = (id) => {
+      if(!currentUser) return alert("Comment garna login garnuhos.");
+      const v = document.getElementById(`cinp-${id}`).value;
+      if(v.trim()) {
+          push(ref(db, `posts/${id}/comments`), { user: currentUser.displayName, text: v });
+          document.getElementById(`cinp-${id}`).value = "";
+      }
+    };
+
+    document.getElementById('photoInput').addEventListener('change', (e) => {
+      const r = new FileReader();
+      r.onload = async (ev) => {
+        postImageBase64 = await compressImg(ev.target.result, 800);
+        document.getElementById('imgPrev').src = postImageBase64;
+        document.getElementById('imgPrev').style.display = 'block';
+      };
+      r.readAsDataURL(e.target.files[0]);
+    });
+
+    document.getElementById('profilePicInput').addEventListener('change', (e) => {
+      const r = new FileReader();
+      r.onload = async (ev) => {
+        const comp = await compressImg(ev.target.result, 200);
+        await update(ref(db, `users/${currentUser.uid}`), { avatar: comp });
+        alert("Profile picture update bhayo!");
+      };
+      r.readAsDataURL(e.target.files[0]);
+    });
+  </script>
 </body>
 </html>
-<!-- CONTACT -->
-<div class="container" id="contact">
-  <h2>Contact Me</h2>
-  <div class="contact-form">
-    <!-- enctype is IMPORTANT for file uploads -->
-    <form action="sendmail.php" method="POST" enctype="multipart/form-data">
-      <input type="text" name="name" placeholder="Your Name" required>
-      <input type="email" name="email" placeholder="Your Email" required>
-      <textarea name="message" rows="5" placeholder="Your Message"></textarea>
-      
-      <!-- File Upload Option -->
-      <label><b>Upload File:</b></label>
-      <input type="file" name="file" accept=".pdf,.doc,.docx,.jpg,.png" required>
-      
-      <button type="submit">Send Message</button>
-    </form>
-  </div>
-</div>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login - Arun Kumar Chaudhary</title>
-  <style>
-    
