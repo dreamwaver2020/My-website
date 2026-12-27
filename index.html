@@ -8,22 +8,25 @@
   <title>SoftNepal Hub - Master Pro</title>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
+    /* ===== RANG (COLOR) YAHAN BATA CHANGE GARNUHOS ===== */
+    :root { --main: #1abc9c; --main-dark: #16a085; --dark: #2c3e50; --title: #00ffff; }
+
     /* --- 1. ORIGINAL HEADER & BODY (NO CHANGES) --- */
     body { font-family: Arial, sans-serif; margin: 0; background: #f4f4f4; scroll-behavior: smooth; }
 
     header {
-      background: linear-gradient(-45deg, #1c2b3a, #2c3e50, #1abc9c, #2c3e50, #1c2b3a);
+      background: linear-gradient(-45deg, #1c2b3a, var(--dark), var(--main), var(--dark), #1c2b3a);
       background-size: 400% 400%;
       animation: gradientShine 15s ease infinite;
       color: #fff; padding: 30px 20px; text-align: center;
-      border-bottom: 2px solid #16a085; box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      border-bottom: 2px solid var(--main-dark); box-shadow: 0 5px 15px rgba(0,0,0,0.2);
     }
 
     @keyframes gradientShine { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
 
     header h1 {
       font-family: 'Poppins', sans-serif; margin: 0 0 5px 0; font-size: 2.8em;
-      text-transform: uppercase; letter-spacing: 2px; color: #00ffff;
+      text-transform: uppercase; letter-spacing: 2px; color: var(--title);
       text-shadow: 0 0 8px rgba(0, 255, 255, 0.6);
     }
 
@@ -39,7 +42,7 @@
     nav a:hover { background: #dcdcdc; }
 
     .active-link { 
-      background: linear-gradient(to bottom, #1abc9c 0%, #16a085 100%) !important; 
+      background: linear-gradient(to bottom, var(--main) 0%, var(--main-dark) 100%) !important; 
       color: #fff !important; 
     }
 
@@ -50,14 +53,14 @@
     body { overflow-x: clip; }
     .menu-item { position: relative; display: flex; }
     nav a { position: relative; transition: background-color .2s, color .2s; -webkit-tap-highlight-color: transparent; }
-    nav a::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 3px; height: 2px; border-radius: 2px; background: #1abc9c; transform: scaleX(0); transition: transform .3s var(--ease); }
+    nav a::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 3px; height: 2px; border-radius: 2px; background: var(--main); transform: scaleX(0); transition: transform .3s var(--ease); }
     nav > .menu-item > a:hover::after, nav > .menu-item.open > a::after { transform: scaleX(1); }
-    nav a:focus-visible { outline: 2px solid #16a085; outline-offset: -3px; }
+    nav a:focus-visible { outline: 2px solid var(--main-dark); outline-offset: -3px; }
     .caret { display: inline-block; width: 5px; height: 5px; margin-left: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform .3s var(--ease); }
     .open > a > .caret { transform: translateY(1px) rotate(225deg); }
     .sub-menu .caret { transform: rotate(-45deg); }
     .sub-menu .open > a > .caret { transform: rotate(135deg); }
-    .sub-menu { position: absolute; top: 100%; left: 0; min-width: 220px; padding: 6px; background: #fff; border-radius: 0 0 12px 12px; border-top: 2px solid #1abc9c; box-shadow: 0 18px 40px rgba(15,35,50,.18), 0 3px 8px rgba(15,35,50,.08); z-index: 1001;
+    .sub-menu { position: absolute; top: 100%; left: 0; min-width: 220px; padding: 6px; background: #fff; border-radius: 0 0 12px 12px; border-top: 2px solid var(--main); box-shadow: 0 18px 40px rgba(15,35,50,.18), 0 3px 8px rgba(15,35,50,.08); z-index: 1001;
       opacity: 0; visibility: hidden; transform: translateY(10px) scale(.97); transform-origin: top left; transition: opacity .18s, transform .28s var(--ease), visibility 0s .28s; }
     .menu-item.open > .sub-menu { opacity: 1; visibility: visible; transform: none; transition: opacity .2s, transform .34s var(--ease), visibility 0s; }
     .sub-menu .menu-item { display: block; }
@@ -80,8 +83,8 @@
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation-duration: .01ms !important; } }
 
     /* Admin menu manager */
-    #dashboard { display: none; background: #fff; padding: 20px; border-radius: 12px; border: 2px solid #1abc9c; margin-bottom: 25px; }
-    #dashboard h3 { color: #16a085; margin: 20px 0 8px; }
+    #dashboard { display: none; background: #fff; padding: 20px; border-radius: 12px; border: 2px solid var(--main); margin-bottom: 25px; }
+    #dashboard h3 { color: var(--main-dark); margin: 20px 0 8px; }
     #menuTree ul { list-style: none; padding-left: 18px; margin: 0; }
     .menu-row { display: flex; align-items: center; gap: 6px; padding: 4px 0; border-bottom: 1px solid #f0f0f0; font-size: 13px; }
     .menu-row span { flex: 1; }
@@ -90,10 +93,10 @@
     /* Search Bar Integration */
     .search-container { background: #fff; padding: 10px; display: flex; justify-content: center; border-bottom: 1px solid #ddd; }
     .search-box { width: 100%; max-width: 600px; position: relative; }
-    .search-box input { box-sizing: border-box; width: 100%; padding: 10px 40px 10px 15px; border-radius: 25px; border: 2px solid #1abc9c; outline: none; font-size: 14px; }
+    .search-box input { box-sizing: border-box; width: 100%; padding: 10px 40px 10px 15px; border-radius: 25px; border: 2px solid var(--main); outline: none; font-size: 14px; }
 
     /* Ticker */
-    .ticker { background: #1abc9c; color: #fff; overflow: hidden; white-space: nowrap; padding: 10px; font-size: 14px; }
+    .ticker { background: var(--main); color: #fff; overflow: hidden; white-space: nowrap; padding: 10px; font-size: 14px; }
     .ticker span { display: inline-block; padding-left: 100%; animation: scroll 25s linear infinite; }
     .ticker a { color: #fff; text-decoration: none; margin-right: 40px; font-weight: bold; }
     @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
@@ -103,18 +106,18 @@
     @media (max-width: 850px) { .container { grid-template-columns: minmax(0, 1fr); } }
 
     /* Auth UI */
-    #authSection { display: none; max-width: 400px; margin: 20px auto; background: #fff; padding: 30px; border-radius: 12px; border: 2px solid #1abc9c; box-shadow: 0 10px 30px rgba(0,0,0,0.1); text-align: center; }
+    #authSection { display: none; max-width: 400px; margin: 20px auto; background: #fff; padding: 30px; border-radius: 12px; border: 2px solid var(--main); box-shadow: 0 10px 30px rgba(0,0,0,0.1); text-align: center; }
     .auth-box input { width: 100%; padding: 12px; margin: 10px 0; border-radius: 8px; border: 1px solid #ddd; outline: none; box-sizing: border-box; }
 
     /* Post Cards */
     .card { background: #fff; border-radius: 12px; margin-bottom: 25px; padding: 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); border: 1px solid #eee; }
     .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .user-info { display: flex; align-items: center; gap: 10px; }
-    .user-img { width: 45px; height: 45px; border-radius: 50%; object-fit: cover; border: 2px solid #1abc9c; }
+    .user-img { width: 45px; height: 45px; border-radius: 50%; object-fit: cover; border: 2px solid var(--main); }
     .card-media { width: 100%; border-radius: 10px; margin-top: 12px; }
 
     /* Verified Badge Style */
-    .verified-badge { color: #1abc9c; font-size: 14px; margin-left: 4px; }
+    .verified-badge { color: var(--main); font-size: 14px; margin-left: 4px; }
 
     /* Status Dot */
     .status-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-left: 5px; border: 1px solid #fff; }
@@ -141,12 +144,12 @@
     .unban-btn { background: #2ecc71; color: white; }
 
     /* Footer */
-    footer { background: #2c3e50; color: #fff; padding: 40px 20px; text-align: center; margin-top: 50px; border-top: 5px solid #1abc9c; }
-    footer a { color: #1abc9c; text-decoration: none; margin: 0 10px; font-size: 14px; }
+    footer { background: var(--dark); color: #fff; padding: 40px 20px; text-align: center; margin-top: 50px; border-top: 5px solid var(--main); }
+    footer a { color: var(--main); text-decoration: none; margin: 0 10px; font-size: 14px; }
 
     /* Iframe Styling */
     #frameContainer { display: none; position: fixed; inset: 0; height: 100vh; height: 100dvh; z-index: 2000; background: #fff; flex-direction: column; }
-    .frame-bar { display: flex; align-items: center; gap: 12px; padding: 8px 12px; background: #2c3e50; color: #fff; font-weight: bold; font-size: 14px; }
+    .frame-bar { display: flex; align-items: center; gap: 12px; padding: 8px 12px; background: var(--dark); color: #fff; font-weight: bold; font-size: 14px; }
     .frame-bar button { padding: 8px 16px; background: #e74c3c; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
     #contentFrame { flex: 1; width: 100%; border: 0; background: #fff; }
     /* --- App layout: fixed header + menu --- */
@@ -183,16 +186,260 @@
       #topbar.show-nav nav { display: flex; }
     }
     .card { content-visibility: auto; contain-intrinsic-size: auto 420px; }
-    #loadMore { display: none; margin: 0 auto 25px; padding: 10px 24px; border: 0; border-radius: 8px; background: #1abc9c; color: #fff; font-weight: bold; cursor: pointer; }
+    #loadMore { display: none; margin: 0 auto 25px; padding: 10px 24px; border: 0; border-radius: 8px; background: var(--main); color: #fff; font-weight: bold; cursor: pointer; }
   </style>
 </head>
 <body>
 
+  <!-- ===================== MENU / SUB MENU =====================
+    URL: URL-YAHAN hatayera link halnuhos.   Udaharan: href="https://example.com"
+    Naya tab ma kholna: target="_blank" thapnuhos.
+    Naya sub menu: euta <li>...</li> line copy garnuhos.
+    Sub-sub menu:  <li><a href="URL-YAHAN">Windows 11</a>
+                     <ul><li><a href="URL-YAHAN">Pro</a></li></ul>
+                   </li>
+  ============================================================ -->
+  <ul id="menuData" hidden>
+    <li><a href="https://ekantipur.com/">Operating Systems</a>
+      <ul>
+        <li><a href="URL-YAHAN">Windows 11</a>
+          <ul>
+            <li><a href="URL-YAHAN">Windows 11 Lite</a></li>
+            <li><a href="URL-YAHAN">Windows 11 Pro</a></li>
+            <li><a href="URL-YAHAN">Windows 11 Max Rated </a></li>
+          </ul>
+        </li>
+        <li><a href="URL-YAHAN">Windows 10</a>
+          <ul>
+            <li><a href="URL-YAHAN">Windows 10 Link 1</a></li>
+            <li><a href="URL-YAHAN">Windows 10 Link 2</a></li>
+          </ul>
+        </li>
+        <li><a href="URL-YAHAN">macOS</a>
+          <ul>
+            <li><a href="URL-YAHAN">macOS Link 1</a></li>
+            <li><a href="URL-YAHAN">macOS Link 2</a></li>
+          </ul>
+        </li>
+        <li><a href="URL-YAHAN">Server OS</a>
+          <ul>
+            <li><a href="URL-YAHAN">Server OS Link 1</a></li>
+            <li><a href="URL-YAHAN">Server OS Link 2</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li><a href="URL-YAHAN">Antivirus</a>
+      <ul>
+        <li><a href="URL-YAHAN">ESET</a>
+          <ul>
+            <li><a href="URL-YAHAN">ESET Link 1</a></li>
+            <li><a href="URL-YAHAN">ESET Link 2</a></li>
+          </ul>
+        </li>
+        <li><a href="URL-YAHAN">Kaspersky</a>
+          <ul>
+            <li><a href="URL-YAHAN">Kaspersky Link 1</a></li>
+            <li><a href="URL-YAHAN">Kaspersky Link 2</a></li>
+          </ul>
+        </li>
+        <li><a href="URL-YAHAN">Avast</a>
+          <ul>
+            <li><a href="URL-YAHAN">Avast Link 1</a></li>
+            <li><a href="URL-YAHAN">Avast Link 2</a></li>
+          </ul>
+        </li>
+        <li><a href="URL-YAHAN">Bitdefender</a>
+          <ul>
+            <li><a href="URL-YAHAN">Bitdefender Link 1</a></li>
+            <li><a href="URL-YAHAN">Bitdefender Link 2</a></li>
+          </ul>
+        </li>
+        <li><a href="URL-YAHAN">McAfee</a>
+          <ul>
+            <li><a href="URL-YAHAN">McAfee Link 1</a></li>
+            <li><a href="URL-YAHAN">McAfee Link 2</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li><a href="URL-YAHAN">Multimedia</a>
+      <ul>
+        <li><a href="URL-YAHAN">Media Players</a>
+          <ul>
+            <li><a href="URL-YAHAN">Media Players Link 1</a></li>
+            <li><a href="URL-YAHAN">Media Players Link 2</a></li>
+          </ul>
+        </li>
+        <li><a href="URL-YAHAN">Audio Editors</a>
+          <ul>
+            <li><a href="URL-YAHAN">Audio Editors Link 1</a></li>
+            <li><a href="URL-YAHAN">Audio Editors Link 2</a></li>
+          </ul>
+        </li>
+        <li><a href="URL-YAHAN">Converters</a>
+          <ul>
+            <li><a href="URL-YAHAN">Converters Link 1</a></li>
+            <li><a href="URL-YAHAN">Converters Link 2</a></li>
+          </ul>
+        </li>
+        <li><a href="URL-YAHAN">Screen Recorders</a>
+          <ul>
+            <li><a href="URL-YAHAN">Screen Recorders Link 1</a></li>
+            <li><a href="URL-YAHAN">Screen Recorders Link 2</a></li>
+          </ul>
+        </li>
+        <li><a href="URL-YAHAN">Codecs</a>
+          <ul>
+            <li><a href="URL-YAHAN">Codecs Link 1</a></li>
+            <li><a href="URL-YAHAN">Codecs Link 2</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li><a href="URL-YAHAN">Graphic Design</a>
+      <ul>
+        <li><a href="URL-YAHAN">Photoshop</a>
+          <ul>
+            <li><a href="URL-YAHAN">Photoshop Link 1</a></li>
+            <li><a href="URL-YAHAN">Photoshop Link 2</a></li>
+          </ul>
+        </li>
+        <li><a href="URL-YAHAN">Illustrator</a>
+          <ul>
+            <li><a href="URL-YAHAN">Illustrator Link 1</a></li>
+            <li><a href="URL-YAHAN">Illustrator Link 2</a></li>
+          </ul>
+        </li>
+        <li><a href="URL-YAHAN">CorelDRAW</a>
+          <ul>
+            <li><a href="URL-YAHAN">CorelDRAW Link 1</a></li>
+            <li><a href="URL-YAHAN">CorelDRAW Link 2</a></li>
+          </ul>
+        </li>
+        <li><a href="URL-YAHAN">InDesign</a>
+          <ul>
+            <li><a href="URL-YAHAN">InDesign Link 1</a></li>
+            <li><a href="URL-YAHAN">InDesign Link 2</a></li>
+          </ul>
+        </li>
+        <li><a href="URL-YAHAN">Figma</a>
+          <ul>
+            <li><a href="URL-YAHAN">Figma Link 1</a></li>
+            <li><a href="URL-YAHAN">Figma Link 2</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li><a href="URL-YAHAN">Office Tools</a>
+      <ul>
+        <li><a href="URL-YAHAN">MS Office</a>
+          <ul>
+            <li><a href="URL-YAHAN">MS Office Link 1</a></li>
+            <li><a href="URL-YAHAN">MS Office Link 2</a></li>
+          </ul>
+        </li>
+        <li><a href="URL-YAHAN">WPS Office</a>
+          <ul>
+            <li><a href="URL-YAHAN">WPS Office Link 1</a></li>
+            <li><a href="URL-YAHAN">WPS Office Link 2</a></li>
+          </ul>
+        </li>
+        <li><a href="URL-YAHAN">𝐏𝐃𝐅 𝐓𝐨𝐨𝐥𝐬</a>
+          <ul>
+            <li><a href="https://udgamsaving-del.github.io/pdf-Editor-Merger/">𝐏𝐝𝐟 𝐄𝐝𝐢𝐭𝐨𝐫 & 𝐌𝐞𝐫𝐠𝐞𝐫</a></li>
+            <li><a href="URL-YAHAN">PDF Tools Link 2</a></li>
+          </ul>
+        </li>
+        <li><a href="URL-YAHAN">Nepali Typing</a>
+          <ul>
+            <li><a href="URL-YAHAN">Nepali Typing Link 1</a></li>
+            <li><a href="URL-YAHAN">Nepali Typing Link 2</a></li>
+          </ul>
+        </li>
+        <li><a href="URL-YAHAN">Accounting</a>
+          <ul>
+            <li><a href="URL-YAHAN">Accounting Link 1</a></li>
+            <li><a href="URL-YAHAN">Accounting Link 2</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li><a href="URL-YAHAN">Video Editing</a>
+      <ul>
+        <li><a href="URL-YAHAN">Premiere Pro</a>
+          <ul>
+            <li><a href="URL-YAHAN">Premiere Pro Link 1</a></li>
+            <li><a href="URL-YAHAN">Premiere Pro Link 2</a></li>
+          </ul>
+        </li>
+        <li><a href="URL-YAHAN">After Effects</a>
+          <ul>
+            <li><a href="URL-YAHAN">After Effects Link 1</a></li>
+            <li><a href="URL-YAHAN">After Effects Link 2</a></li>
+          </ul>
+        </li>
+        <li><a href="URL-YAHAN">Filmora</a>
+          <ul>
+            <li><a href="URL-YAHAN">Filmora Link 1</a></li>
+            <li><a href="URL-YAHAN">Filmora Link 2</a></li>
+          </ul>
+        </li>
+        <li><a href="URL-YAHAN">DaVinci Resolve</a>
+          <ul>
+            <li><a href="URL-YAHAN">DaVinci Resolve Link 1</a></li>
+            <li><a href="URL-YAHAN">DaVinci Resolve Link 2</a></li>
+          </ul>
+        </li>
+        <li><a href="URL-YAHAN">CapCut</a>
+          <ul>
+            <li><a href="URL-YAHAN">CapCut Link 1</a></li>
+            <li><a href="URL-YAHAN">CapCut Link 2</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li><a href="URL-YAHAN">Drivers</a>
+      <ul>
+        <li><a href="URL-YAHAN">Printer Drivers</a>
+          <ul>
+            <li><a href="URL-YAHAN">Printer Drivers Link 1</a></li>
+            <li><a href="URL-YAHAN">Printer Drivers Link 2</a></li>
+          </ul>
+        </li>
+        <li><a href="URL-YAHAN">Graphics Drivers</a>
+          <ul>
+            <li><a href="URL-YAHAN">Graphics Drivers Link 1</a></li>
+            <li><a href="URL-YAHAN">Graphics Drivers Link 2</a></li>
+          </ul>
+        </li>
+        <li><a href="URL-YAHAN">Sound Drivers</a>
+          <ul>
+            <li><a href="URL-YAHAN">Sound Drivers Link 1</a></li>
+            <li><a href="URL-YAHAN">Sound Drivers Link 2</a></li>
+          </ul>
+        </li>
+        <li><a href="URL-YAHAN">Network Drivers</a>
+          <ul>
+            <li><a href="URL-YAHAN">Network Drivers Link 1</a></li>
+            <li><a href="URL-YAHAN">Network Drivers Link 2</a></li>
+          </ul>
+        </li>
+        <li><a href="URL-YAHAN">USB Drivers</a>
+          <ul>
+            <li><a href="URL-YAHAN">USB Drivers Link 1</a></li>
+            <li><a href="URL-YAHAN">USB Drivers Link 2</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+
   <div id="topbar">
   <header>
     <button id="navToggle" aria-label="Menu" onclick="document.getElementById('topbar').classList.toggle('show-nav')">☰</button>
-    <h1>𝐒𝐨𝐟𝐭-𝐍𝐞𝐩𝐚𝐥 𝐇𝐮𝐛... 𝐏𝐞𝐫𝐟𝐞𝐜𝐭 𝐏𝐚𝐫𝐭𝐧𝐞𝐫 𝐅𝐨𝐫 𝐁𝐮𝐬𝐢𝐧𝐞𝐬𝐬</h1>
-    <p>𝐒𝐨𝐟𝐭𝐰𝐚𝐫𝐞 𝐞𝐤 𝐜𝐥𝐢𝐜𝐤 𝐦𝐚𝐢</p>
+    <h1 data-edit="title">𝐒𝐨𝐟𝐭-𝐍𝐞𝐩𝐚𝐥 𝐇𝐮𝐛... 𝐏𝐞𝐫𝐟𝐞𝐜𝐭 𝐏𝐚𝐫𝐭𝐧𝐞𝐫 𝐅𝐨𝐫 𝐁𝐮𝐬𝐢𝐧𝐞𝐬𝐬</h1>
+    <p data-edit="tagline">𝐒𝐨𝐟𝐭𝐰𝐚𝐫𝐞 𝐞𝐤 𝐜𝐥𝐢𝐜𝐤 𝐦𝐚𝐢</p>
   </header>
 
   <nav id="mainNav">
@@ -210,34 +457,39 @@
 
   <div class="ticker">
     <span id="tickerText">
-      <a href="#">🚀 New: Adobe Master Collection 2026</a>
-      <a href="#">🔥 Windows 11 Enterprise 24H2</a>
-      <a href="#">🛡️ ESET Smart Security Premium</a>
+      <a href="URL-YAHAN">🚀 New: Adobe Master Collection 2026</a>
+      <a href="URL-YAHAN">🔥 Windows 11 Enterprise 24H2</a>
+      <a href="URL-YAHAN">🛡️ ESET Smart Security Premium</a>
     </span>
   </div>
 
   <div id="authSection" class="auth-box">
     <div id="loginForm">
-      <h2 style="color:#1abc9c">Login</h2>
+      <h2 style="color:var(--main)">Login</h2>
       <input type="email" id="lEmail" placeholder="Email Address">
       <input type="password" id="lPass" placeholder="Password">
-      <button onclick="handleLogin()" style="width:100%; padding:12px; background:#1abc9c; color:white; border:none; border-radius:8px; cursor:pointer; font-weight:bold;">Access Hub</button>
+      <button onclick="handleLogin()" style="width:100%; padding:12px; background:var(--main); color:white; border:none; border-radius:8px; cursor:pointer; font-weight:bold;">Access Hub</button>
     </div>
   </div>
 
   <div class="container">
     <main>
-      <div id="adminBox" style="display:none; background:#fff; padding:20px; border-radius:12px; border:1px dashed #1abc9c; margin-bottom:25px;">
+      <div id="adminBox" style="display:none; background:#fff; padding:20px; border-radius:12px; border:1px dashed var(--main); margin-bottom:25px;">
         <textarea id="postText" placeholder="Describe the software or update..." style="width:100%; height:80px; border:1px solid #eee; padding:10px; border-radius:8px; outline:none; resize:none;"></textarea>
         <img id="imgPrev" style="width:100px; border-radius:8px; margin:10px 0; display:none;">
         <div style="display:flex; justify-content:space-between; align-items:center;">
-          <label style="cursor:pointer; color:#1abc9c; font-weight:bold;">📷 Attach Photo <input type="file" id="photoInput" hidden accept="image/*"></label>
-          <button onclick="savePost()" style="background:#1abc9c; color:white; border:none; padding:10px 25px; border-radius:8px; cursor:pointer; font-weight:bold;">Publish</button>
+          <label style="cursor:pointer; color:var(--main); font-weight:bold;">📷 Attach Photo <input type="file" id="photoInput" hidden accept="image/*"></label>
+          <button onclick="savePost()" style="background:var(--main); color:white; border:none; padding:10px 25px; border-radius:8px; cursor:pointer; font-weight:bold;">Publish</button>
         </div>
       </div>
 
       <div id="dashboard">
         <h2 style="margin-top:0">🛠 Admin Dashboard</h2>
+        <h3>Website ko text</h3>
+        <div id="textTree"></div>
+        <h3>Footer links</h3>
+        <p><button id="addFoot">＋ Thapne</button></p>
+        <div id="footTree"></div>
         <h3>Menu ra Sub menu</h3>
         <p><button id="addMainMenu">＋ Naya main menu</button></p>
         <div id="menuTree"></div>
@@ -269,32 +521,32 @@
         </label>
         <input type="file" id="profilePicInput" hidden accept="image/*">
         <h4 id="userNameDisplay" style="margin:0;"></h4>
-        <p id="userStatusTag" style="font-size:11px; color:#1abc9c; font-weight:bold; letter-spacing:1px; margin-top:5px;">VERIFIED MEMBER <span class="verified-badge">✔</span></p>
+        <p id="userStatusTag" style="font-size:11px; color:var(--main); font-weight:bold; letter-spacing:1px; margin-top:5px;">VERIFIED MEMBER <span class="verified-badge">✔</span></p>
       </div>
 
       <div class="sidebar-box">
-        <h4 style="border-bottom:2px solid #1abc9c; padding-bottom:5px;">Registered Members (<span id="userCount">0</span>)</h4>
+        <h4 style="border-bottom:2px solid var(--main); padding-bottom:5px;">Registered Members (<span id="userCount">0</span>)</h4>
         <div id="registeredUsersList" style="max-height: 300px; overflow-y: auto;"></div>
       </div>
 
       <div class="sidebar-box">
-        <h4 style="border-bottom:2px solid #1abc9c; padding-bottom:5px;">Top Downloads</h4>
+        <h4 style="border-bottom:2px solid var(--main); padding-bottom:5px;">Top Downloads</h4>
         <ul id="topList" style="list-style:none; padding:0; font-size:13px; line-height:2.2;">
-          <li>✅ IDM 6.42 Build 25</li>
-          <li>✅ Adobe Photoshop 2026</li>
-          <li>✅ MS Office 2024</li>
+          <li>✅ <a href="URL-YAHAN" style="color:inherit; text-decoration:none">IDM 6.42 Build 25</a></li>
+          <li>✅ <a href="URL-YAHAN" style="color:inherit; text-decoration:none">Adobe Photoshop 2026</a></li>
+          <li>✅ <a href="URL-YAHAN" style="color:inherit; text-decoration:none">MS Office 2024</a></li>
         </ul>
       </div>
     </aside>
   </div>
 
   <footer>
-    <div style="font-weight:bold; font-size:1.4em; margin-bottom:10px; color:#1abc9c;">My Download Hub</div>
-    <p>Safe, Fast, and Direct Downloads for the Community.</p>
-    <div style="margin:20px 0;">
-      <a href="#">About Us</a> | <a href="#">DMCA</a> | <a href="#">Contact</a> | <a href="#">Privacy Policy</a>
+    <div style="font-weight:bold; font-size:1.4em; margin-bottom:10px; color:var(--main);" data-edit="footTitle">My Download Hub</div>
+    <p data-edit="footText">Safe, Fast, and Direct Downloads for the Community.</p>
+    <div id="footLinks" style="margin:20px 0;">
+      <a href="URL-YAHAN">About Us</a> | <a href="URL-YAHAN">DMCA</a> | <a href="URL-YAHAN">Contact</a> | <a href="URL-YAHAN">Privacy Policy</a>
     </div>
-    <p style="font-size:12px; color:#7f8c8d;">&copy; 2026 My Download Hub - Empowering your PC.</p>
+    <p data-edit="copyright" style="font-size:12px; color:#7f8c8d;">&copy; 2026 My Download Hub - Empowering your PC.</p>
   </footer>
 
   <script type="module">
@@ -312,6 +564,7 @@
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getDatabase(app);
+    // ===== SETTINGS =====
     const ADMIN_EMAIL = "dreamwaver820@gmail.com";
 
     let currentUser = null;
@@ -325,24 +578,22 @@
     let allPostsData = [];
 
     // --- Menu System (Sub menu, Sub-sub menu) ---
-    const item = (n, u = "", c = []) => ({ n, u, c });
-    const group = (name, subs, url = "") => item(name, url, subs.map(x => item(x)));
-    const defaultMenus = [
-      group("Operating Systems", ["Windows 11", "Windows 10", "Linux", "macOS", "Server OS"], "https://ekantipur.com/"),
-      group("Antivirus", ["ESET", "Kaspersky", "Avast", "Bitdefender", "McAfee"]),
-      group("Multimedia", ["Media Players", "Audio Editors", "Converters", "Screen Recorders", "Codecs"]),
-      group("Graphic Design", ["Photoshop", "Illustrator", "CorelDRAW", "InDesign", "Figma"]),
-      group("Office Tools", ["MS Office", "WPS Office", "PDF Tools", "Nepali Typing", "Accounting"]),
-      group("Video Editing", ["Premiere Pro", "After Effects", "Filmora", "DaVinci Resolve", "CapCut"]),
-      group("Drivers", ["Printer Drivers", "Graphics Drivers", "Sound Drivers", "Network Drivers", "USB Drivers"])
-    ];
+    const item = (n, u = "", c = [], t = "") => ({ n, u, c, t });
+    const htmlUrl = a => (a.getAttribute('href') || '').trim().replace('URL-YAHAN', '');
+    const readMenu = ul => [...ul.children].map(li => {
+      const a = li.querySelector(':scope > a'), sub = li.querySelector(':scope > ul');
+      return item(a.textContent.trim(), htmlUrl(a), sub ? readMenu(sub) : [], a.target);
+    });
+    const defaultMenus = readMenu(document.getElementById('menuData'));
     let menus = defaultMenus;
-    let menusLoaded = false;
+    let menusLoaded = false, dbMenus = null, htmlSeen = [];
+    const redraws = [];
+    const withHtml = (html, list, path) => list ? merge(html, list, path, new Map(htmlSeen)) : normalize(html);
 
     // Firebase le khali array hataudinchha, tesaile feri thapne
-    const normalize = list => Object.values(list || {}).map(m => item(m.n, m.u || "", normalize(m.c)));
+    const normalize = list => Object.values(list || {}).map(m => item(m.n, m.u || "", normalize(m.c), m.t || ""));
     if (readCache('menus')) menus = normalize(readCache('menus'));
-    const safeUrl = u => /^https?:\/\//i.test(u) ? u : "";
+    const safeUrl = u => /^(https?:\/\/|[\w.\/-]+\.(html?|pdf)$)/i.test(u) ? u : "";
 
     const hoverMode = window.matchMedia('(hover: hover) and (min-width: 701px)');
     const closeItem = w => [w, ...w.querySelectorAll('.menu-item.open')].forEach(x => {
@@ -382,7 +633,7 @@
         sub.className = 'sub-menu';
         const inner = document.createElement('div');
         inner.className = 'sub-inner';
-        const own = safeUrl(m.u) ? [item(`${m.n} (main page)`, m.u)] : [];
+        const own = safeUrl(m.u) ? [item(`${m.n} (main page)`, m.u, [], m.t)] : [];
         [...own, ...m.c].forEach((child, i) => inner.appendChild(buildMenu(child, depth + 1, i)));
         sub.appendChild(inner);
         wrap.appendChild(sub);
@@ -423,7 +674,7 @@
         }
         if (url && !hasSub) {
           closeMenus();
-          openIframe(url, m.n);
+          m.t === '_blank' ? window.open(url, '_blank', 'noopener') : openIframe(url, m.n);
         }
       });
       return wrap;
@@ -455,7 +706,8 @@
       const u = prompt("Link (https://...). Link nabhaye khali chhodnuhos:", old.u);
       if (u === null) return null;
       if (u.trim() && !safeUrl(u.trim())) { alert("Link http:// wa https:// bata suru hunuparchha."); return null; }
-      return item(n.trim(), u.trim(), old.c);
+      const t = u.trim() && confirm("Naya tab ma kholne? (OK = ho, Cancel = website bhitrai)") ? '_blank' : '';
+      return item(n.trim(), u.trim(), old.c, t);
     }
 
     function addTo(list) {
@@ -479,395 +731,9 @@
           b.onclick = fn;
           row.appendChild(b);
         };
-        button('＋ Sub menu', () => addTo(m.c));
-        button('Edit', () => {
-          if (!canEdit()) return;
-          const next = askItem(m);
-          if (next) { list[i] = next; saveMenus(); }
+        button('↑', () => {
+          if (!canEdit() || !i) return;
+          [list[i - 1], list[i]] = [list[i], list[i - 1]];
+          saveMenus();
         });
-        button('－ Hataune', () => {
-          if (!canEdit()) return;
-          if (list === menus && menus.length === 1) return alert("Kamtima euta main menu chahinchha.");
-          if (confirm(`"${m.n}" ra yesbhitra ka sabai sub menu delete garne?`)) { list.splice(i, 1); saveMenus(); }
-        });
-        li.appendChild(row);
-        if (m.c.length) li.appendChild(buildTree(m.c));
-        ul.appendChild(li);
-      });
-      return ul;
-    }
-
-    function renderMenuTree() {
-      document.getElementById('menuTree').replaceChildren(buildTree(menus));
-    }
-
-    // --- Ticker ra Top Downloads ---
-    function setupList(key, defaults, treeId, addId, show) {
-      let list = readCache(key) || defaults, loaded = false;
-      const draw = () => {
-        show(list);
-        document.getElementById(treeId).replaceChildren(...list.map((text, i) => {
-          const row = document.createElement('div');
-          row.className = 'menu-row';
-          const span = document.createElement('span');
-          span.textContent = text;
-          const del = document.createElement('button');
-          del.textContent = '－ Hataune';
-          del.onclick = () => { if (confirm(`"${text}" hataune?`)) save(list.filter((_, j) => j !== i)); };
-          row.append(span, del);
-          return row;
-        }));
-      };
-      const save = async (next) => {
-        if (!isAdmin() || !loaded) return alert("Save garna mildaina. Admin login ra Firebase rules check garnuhos.");
-        try { await set(ref(db, `site/${key}`), { saved: true, items: next }); }
-        catch (err) { alert("Save bhayena: " + err.message); }
-      };
-      document.getElementById(addId).onclick = () => {
-        const text = prompt("Naya item:");
-        if (text && text.trim()) save([...list, text.trim()]);
-      };
-      draw();
-      onValue(ref(db, `site/${key}`), (snap) => {
-        loaded = true;
-        list = snap.val() ? Object.values(snap.val().items || {}) : defaults;
-        writeCache(key, list);
-        draw();
-      }, (err) => console.warn("Load bhayena:", err.message));
-    }
-
-    setupList('ticker', ["🚀 New: Adobe Master Collection 2026", "🔥 Windows 11 Enterprise 24H2", "🛡️ ESET Smart Security Premium"], 'tickerTree', 'addTicker', list => {
-      document.getElementById('tickerText').replaceChildren(...list.map(t => {
-        const a = document.createElement('a'); a.href = '#'; a.textContent = t; return a;
-      }));
-    });
-    setupList('top', ["IDM 6.42 Build 25", "Adobe Photoshop 2026", "MS Office 2024"], 'topTree', 'addTop', list => {
-      document.getElementById('topList').replaceChildren(...list.map(t => {
-        const li = document.createElement('li'); li.textContent = '✅ ' + t; return li;
-      }));
-    });
-
-    document.getElementById('addMainMenu').onclick = () => addTo(menus);
-    document.addEventListener('click', closeMenus);
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenus(); });
-    renderNav();
-    renderMenuTree();
-    onValue(ref(db, 'menus'), (snap) => {
-      menusLoaded = true;
-      menus = snap.val() ? normalize(snap.val()) : normalize(defaultMenus);
-      writeCache('menus', menus);
-      renderNav();
-      renderMenuTree();
-    }, (err) => console.warn("Menu load bhayena:", err.message));
-
-    // --- Iframe Logic (New) ---
-    window.openDashboard = (el) => {
-        if (!isAdmin()) return;
-        setActive(el);
-        closeFrame();
-        hideMobileNav();
-        document.getElementById('feed').style.display = 'none';
-        document.getElementById('adminBox').style.display = 'none';
-        document.getElementById('dashboard').style.display = 'block';
-    };
-
-    const fitFrame = () => document.documentElement.style.setProperty('--topbar', document.getElementById('topbar').offsetHeight + 'px');
-    window.addEventListener('resize', fitFrame);
-    const hideMobileNav = () => document.getElementById('topbar').classList.remove('show-nav');
-    const hideFrame = () => {
-        document.getElementById('frameContainer').style.display = 'none';
-        document.body.style.overflow = '';
-        document.getElementById('contentFrame').contentWindow.location.replace('about:blank');
-    };
-
-    window.openIframe = (url, title) => {
-        document.getElementById('frameTitle').textContent = title;
-        document.getElementById('contentFrame').contentWindow.location.replace(url);
-        hideMobileNav();
-        document.getElementById('authSection').style.display = 'none';
-        window.scrollTo(0, 0);
-        fitFrame();
-        document.getElementById('frameContainer').style.display = 'flex';
-        document.body.style.overflow = 'hidden';
-        if (!history.state?.frame) history.pushState({ frame: true }, '');
-    };
-    // Phone/browser ko back button le pani banda hune
-    window.addEventListener('popstate', hideFrame);
-
-    window.showFeed = (el) => {
-        setActive(el);
-        if (document.getElementById('frameContainer').style.display === 'flex') closeFrame();
-        hideMobileNav();
-        document.getElementById('dashboard').style.display = 'none';
-        document.getElementById('feed').style.display = 'block';
-        if(currentUser && currentUser.email === ADMIN_EMAIL) {
-            document.getElementById('adminBox').style.display = 'block';
-        }
-    };
-
-    window.closeFrame = () => {
-        hideFrame();
-        if (history.state?.frame) history.back();
-    };
-
-    const compressImg = (b64, w = 600) => {
-      return new Promise(res => {
-        const i = new Image(); i.src = b64;
-        i.onload = () => {
-          const c = document.createElement('canvas');
-          const s = w / i.width;
-          c.width = w; c.height = i.height * s;
-          const ctx = c.getContext('2d');
-          ctx.drawImage(i, 0, 0, c.width, c.height);
-          res(c.toDataURL('image/jpeg', 0.7));
-        };
-      });
-    };
-
-    window.setActive = (el) => {
-      document.querySelectorAll('#mainNav a').forEach(a => a.classList.remove('active-link'));
-      el.classList.add('active-link');
-    };
-
-    window.toggleAuthUI = () => {
-      if (!currentUser) { if (document.getElementById('frameContainer').style.display === 'flex') closeFrame(); hideMobileNav(); window.scrollTo(0, 0); }
-      if(currentUser) {
-         if(confirm("Logout garna chahannuhuncha?")) {
-             update(ref(db, `users/${currentUser.uid}`), { online: false });
-             signOut(auth);
-         }
-      } else {
-        const s = document.getElementById('authSection');
-        s.style.display = (s.style.display === 'block' ? 'none' : 'block');
-      }
-    };
-
-    window.handleLogin = () => {
-      const e = document.getElementById('lEmail').value, p = document.getElementById('lPass').value;
-      if(!e || !p) return alert("Email ra Password halnuhos.");
-      signInWithEmailAndPassword(auth, e, p).catch(err => alert("Error: " + err.message));
-    };
-
-    onAuthStateChanged(auth, async (u) => {
-      currentUser = u;
-      document.getElementById('dashBtn').style.display = isAdmin() ? 'flex' : 'none';
-      if (!isAdmin()) showFeed(document.querySelector('#mainNav a'));
-      const b = document.getElementById('authBtn');
-      if(u) {
-        const cached = readCache('posts');
-        if (cached) { allPostsData = cached; renderPosts(cached); }
-        else document.getElementById('feed').innerHTML = "<p style='text-align:center; padding:40px;'>Load hudai cha...</p>";
-        if (readCache('users')) renderUsers(readCache('users'));
-        fetchPosts();
-        fetchUsers();
-        const userRef = ref(db, `users/${u.uid}`);
-        const mine = await get(userRef);
-        if (isAdmin() && !mine.child('name').exists()) {
-          await set(userRef, { name: "Admin", email: u.email, avatar: "https://cdn-icons-png.flaticon.com/512/149/149071.png", verified: true, isBanned: false, online: true });
-        }
-        update(userRef, { online: true });
-        onDisconnect(userRef).update({ online: false });
-
-        onValue(userRef, (snap) => {
-          const userData = snap.val();
-          if(userData) {
-            if(userData.isBanned && !isAdmin()) {
-              alert("Tapai ko account block gariyeko chha!");
-              signOut(auth);
-              return;
-            }
-            document.getElementById('userNameDisplay').innerHTML = `${esc(userData.name)} <span class="status-dot online"></span>`;
-            document.getElementById('userAvatar').src = userData.avatar;
-          }
-        });
-
-        b.innerText = "Logout (" + (u.displayName ? u.displayName.split(' ')[0] : 'User') + ")";
-        document.getElementById('authSection').style.display = 'none';
-        document.getElementById('profileBox').style.display = 'block';
-        document.getElementById('adminBox').style.display = (u.email === ADMIN_EMAIL ? 'block' : 'none');
-      } else {
-        stopPosts?.(); stopUsers?.(); stopPosts = stopUsers = null;
-        allPostsData = []; writeCache('posts', null); writeCache('users', null);
-        document.getElementById('loadMore').style.display = 'none';
-        b.innerText = "Login / Signup";
-        document.getElementById('profileBox').style.display = 'none';
-        document.getElementById('adminBox').style.display = 'none';
-        document.getElementById('feed').innerHTML = "<p style='text-align:center; padding:40px;'>Kripaya content herna login garnuhos.</p>";
-        fetchUsers(); 
-      }
-    });
-
-    function fetchUsers() {
-        stopUsers?.();
-        stopUsers = onValue(ref(db, 'users'), (snap) => {
-            if (currentUser) writeCache('users', snap.val());
-            renderUsers(snap.val());
-        });
-    }
-
-    function renderUsers(data) {
-            const list = document.getElementById('registeredUsersList');
-            const countSpan = document.getElementById('userCount');
-            list.innerHTML = "";
-            if(data) {
-                const keys = Object.keys(data);
-                countSpan.innerText = keys.length;
-                keys.forEach(uid => {
-                    const u = data[uid];
-                    const isAdminAction = (currentUser && currentUser.email === ADMIN_EMAIL && u.email !== ADMIN_EMAIL);
-                    const statusClass = u.online ? 'online' : 'offline';
-                    
-                    list.innerHTML += `
-                        <div class="user-list-item">
-                            <div class="user-meta">
-                                <img src="${esc(u.avatar)}" class="user-list-img">
-                                <span style="${u.isBanned ? 'text-decoration: line-through; color: red;' : ''}">
-                                  ${esc(u.name)} ${u.verified ? '<span class="verified-badge">✔</span>' : ''}
-                                  <span class="status-dot ${statusClass}"></span>
-                                </span>
-                            </div>
-                            <div class="admin-controls">
-                                ${isAdminAction ? (u.isBanned ? 
-                                    `<button class="unban-btn" onclick="window.toggleBan('${uid}', false)">UNBAN</button>` : 
-                                    `<button class="ban-btn" onclick="window.toggleBan('${uid}', true)">BAN</button>`) : ''}
-                            </div>
-                        </div>`;
-                });
-            }
-    }
-
-    window.toggleBan = (uid, status) => {
-        if(confirm(status ? "Ban garne?" : "Unban garne?")) {
-            update(ref(db, `users/${uid}`), { isBanned: status });
-        }
-    };
-
-    window.savePost = async () => {
-      const t = document.getElementById('postText').value;
-      if(!t && !postImageBase64) return;
-      const snap = await get(ref(db, `users/${currentUser.uid}`));
-      const uData = snap.val();
-      push(ref(db, 'posts'), {
-        author: uData.name,
-        avatar: uData.avatar,
-        text: t,
-        image: postImageBase64,
-        likes: 0,
-        time: Date.now()
-      }).then(() => {
-        document.getElementById('postText').value = "";
-        document.getElementById('imgPrev').style.display = 'none';
-        postImageBase64 = "";
-      });
-    };
-
-    function fetchPosts() {
-      stopPosts?.();
-      const source = postLimit ? query(ref(db, 'posts'), limitToLast(postLimit)) : ref(db, 'posts');
-      stopPosts = onValue(source, (snap) => {
-        const data = snap.val() || {};
-        allPostsData = Object.keys(data).map(key => ({ id: key, ...data[key] })).reverse();
-        writeCache('posts', allPostsData.slice(0, 10));
-        document.getElementById('loadMore').style.display = postLimit && allPostsData.length >= postLimit ? 'block' : 'none';
-        showPosts();
-      });
-    }
-    document.getElementById('loadMore').onclick = () => { postLimit += 20; fetchPosts(); };
-
-    function showPosts() {
-      const q = document.getElementById('postSearch').value.toLowerCase();
-      renderPosts(q ? allPostsData.filter(p => (p.text || "").toLowerCase().includes(q)) : allPostsData);
-    }
-
-    let searchTimer;
-    window.handleSearch = () => {
-      clearTimeout(searchTimer);
-      searchTimer = setTimeout(() => {
-        if (!currentUser) return;
-        // Search garda purana sabai post load garne
-        if (postLimit && document.getElementById('postSearch').value) { postLimit = 0; fetchPosts(); }
-        else showPosts();
-      }, 200);
-    };
-
-    function renderPosts(posts) {
-        const feed = document.getElementById('feed');
-        const typed = [...feed.querySelectorAll('input[id^="cinp-"]')].filter(i => i.value).map(i => [i.id, i.value, i === document.activeElement]);
-        feed.innerHTML = posts.length ? "" : "<p style='text-align:center; padding:20px;'>Software not found.</p>";
-        posts.forEach(p => {
-            const pid = p.id;
-            const cCount = p.comments ? Object.keys(p.comments).length : 0;
-            const div = document.createElement('div');
-            div.className = 'card';
-            div.innerHTML = `
-              <div class="card-header">
-                <div class="user-info">
-                    <img src="${esc(p.avatar)}" class="user-img">
-                    <b>${esc(p.author)} <span class="verified-badge">✔</span></b>
-                </div>
-                ${(currentUser && currentUser.email === ADMIN_EMAIL ? `<button onclick="window.delP('${pid}')" style="border:none; background:none; cursor:pointer;">🗑️</button>` : '')}
-              </div>
-              <p>${esc(p.text)}</p>
-              ${p.image ? `<img src="${esc(p.image)}" class="card-media" loading="lazy" decoding="async">` : ''}
-              <div class="actions">
-                <button class="action-btn" onclick="window.lkP('${pid}')">❤️ ${p.likes || 0}</button>
-                <span class="action-btn">💬 ${cCount} Comments</span>
-              </div>
-              <div class="comment-area">
-                <div id="clist-${pid}"></div>
-                <div class="comment-input-box">
-                  <input type="text" id="cinp-${pid}" placeholder="Write a comment...">
-                  <button onclick="window.adC('${pid}')" style="background:#1abc9c; color:white; border:none; border-radius:50%; width:30px; height:30px; cursor:pointer;">➤</button>
-                </div>
-              </div>`;
-            feed.appendChild(div);
-            if(p.comments) {
-              const list = document.getElementById(`clist-${pid}`);
-              Object.keys(p.comments).forEach(cid => {
-                const c = p.comments[cid];
-                list.innerHTML += `<div class="comment-item"><b>${esc(c.user)}:</b> ${esc(c.text)}</div>`;
-              });
-            }
-        });
-        typed.forEach(([id, value, focused]) => {
-            const input = document.getElementById(id);
-            if (input) { input.value = value; if (focused) input.focus({ preventScroll: true }); }
-        });
-    }
-
-    window.lkP = (id) => {
-        if(!currentUser) return alert("Like garna login garnuhos.");
-        runTransaction(ref(db, `posts/${id}/likes`), c => (c || 0) + 1);
-    }
-    window.delP = (id) => { if(confirm("Post delete garne?")) remove(ref(db, `posts/${id}`)); };
-    window.adC = (id) => {
-      if(!currentUser) return alert("Comment garna login garnuhos.");
-      const v = document.getElementById(`cinp-${id}`).value;
-      if(v.trim()) {
-          push(ref(db, `posts/${id}/comments`), { user: currentUser.displayName, text: v });
-          document.getElementById(`cinp-${id}`).value = "";
-      }
-    };
-
-    document.getElementById('photoInput').addEventListener('change', (e) => {
-      const r = new FileReader();
-      r.onload = async (ev) => {
-        postImageBase64 = await compressImg(ev.target.result, 800);
-        document.getElementById('imgPrev').src = postImageBase64;
-        document.getElementById('imgPrev').style.display = 'block';
-      };
-      r.readAsDataURL(e.target.files[0]);
-    });
-
-    document.getElementById('profilePicInput').addEventListener('change', (e) => {
-      const r = new FileReader();
-      r.onload = async (ev) => {
-        const comp = await compressImg(ev.target.result, 200);
-        await update(ref(db, `users/${currentUser.uid}`), { avatar: comp });
-        alert("Profile picture update bhayo!");
-      };
-      r.readAsDataURL(e.target.files[0]);
-    });
-  </script>
-</body>
-</html>
+        button('＋ S
