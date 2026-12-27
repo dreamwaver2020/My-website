@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>My Download Hub - Master Pro</title>
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://vehicledata-750dc-default-rtdb.firebaseio.com">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SoftNepal Hub - Master Pro</title>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     /* --- 1. ORIGINAL HEADER & BODY (NO CHANGES) --- */
@@ -42,10 +45,52 @@
 
     .nav-auth-btn { background: linear-gradient(to bottom, #e11d48 0%, #991b1b 100%) !important; color: white !important; cursor: pointer; border-right: none !important; }
 
+    /* Dropdown sub menu (smooth) */
+    :root { --ease: cubic-bezier(.22, 1, .36, 1); }
+    body { overflow-x: clip; }
+    .menu-item { position: relative; display: flex; }
+    nav a { position: relative; transition: background-color .2s, color .2s; -webkit-tap-highlight-color: transparent; }
+    nav a::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 3px; height: 2px; border-radius: 2px; background: #1abc9c; transform: scaleX(0); transition: transform .3s var(--ease); }
+    nav > .menu-item > a:hover::after, nav > .menu-item.open > a::after { transform: scaleX(1); }
+    nav a:focus-visible { outline: 2px solid #16a085; outline-offset: -3px; }
+    .caret { display: inline-block; width: 5px; height: 5px; margin-left: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform .3s var(--ease); }
+    .open > a > .caret { transform: translateY(1px) rotate(225deg); }
+    .sub-menu .caret { transform: rotate(-45deg); }
+    .sub-menu .open > a > .caret { transform: rotate(135deg); }
+    .sub-menu { position: absolute; top: 100%; left: 0; min-width: 220px; padding: 6px; background: #fff; border-radius: 0 0 12px 12px; border-top: 2px solid #1abc9c; box-shadow: 0 18px 40px rgba(15,35,50,.18), 0 3px 8px rgba(15,35,50,.08); z-index: 1001;
+      opacity: 0; visibility: hidden; transform: translateY(10px) scale(.97); transform-origin: top left; transition: opacity .18s, transform .28s var(--ease), visibility 0s .28s; }
+    .menu-item.open > .sub-menu { opacity: 1; visibility: visible; transform: none; transition: opacity .2s, transform .34s var(--ease), visibility 0s; }
+    .sub-menu .menu-item { display: block; }
+    nav .sub-menu a { background: transparent; border: none; border-radius: 8px; justify-content: space-between; gap: 12px; padding: 10px 12px; opacity: 0; transform: translateX(-6px); transition: background-color .2s, color .2s, opacity .2s, transform .3s var(--ease), padding .25s var(--ease); }
+    nav .open > .sub-menu > .sub-inner > .menu-item > a { opacity: 1; transform: none; transition-delay: 0s, 0s, calc(var(--i) * 30ms), calc(var(--i) * 30ms), 0s; }
+    nav .sub-menu a:hover, nav .sub-menu .open > a { background: #e8f8f5; color: #0f7a65; padding-left: 16px; }
+    nav .sub-menu a::after { display: none; }
+    .sub-menu .sub-menu { top: -8px; left: calc(100% + 6px); border-radius: 12px; transform: translateX(-10px) scale(.97); }
+    .sub-menu.flip { left: auto; right: 0; transform-origin: top right; }
+    .sub-menu .sub-menu.flip { right: calc(100% + 6px); }
+    #feed, #dashboard, #frameContainer { animation: viewIn .4s var(--ease); }
+    @keyframes viewIn { from { opacity: 0; transform: translateY(10px); } }
+    @media (max-width: 700px) {
+      nav { position: relative; flex-direction: column; }
+      .menu-item { display: block; }
+      nav .sub-menu, nav .sub-menu.flip { position: static; display: grid; grid-template-rows: 0fr; min-width: 0; padding: 0 0 0 16px; border: none; box-shadow: none; transform: none; transition: grid-template-rows .32s var(--ease), opacity .2s, visibility 0s .32s; }
+      nav .menu-item.open > .sub-menu { grid-template-rows: 1fr; transition: grid-template-rows .32s var(--ease), opacity .2s, visibility 0s; }
+      .sub-inner { overflow: hidden; min-height: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation-duration: .01ms !important; } }
+
+    /* Admin menu manager */
+    #dashboard { display: none; background: #fff; padding: 20px; border-radius: 12px; border: 2px solid #1abc9c; margin-bottom: 25px; }
+    #dashboard h3 { color: #16a085; margin: 20px 0 8px; }
+    #menuTree ul { list-style: none; padding-left: 18px; margin: 0; }
+    .menu-row { display: flex; align-items: center; gap: 6px; padding: 4px 0; border-bottom: 1px solid #f0f0f0; font-size: 13px; }
+    .menu-row span { flex: 1; }
+    #dashboard button { cursor: pointer; border: 1px solid #ccc; background: #f9f9f9; border-radius: 4px; font-size: 11px; padding: 3px 8px; }
+
     /* Search Bar Integration */
     .search-container { background: #fff; padding: 10px; display: flex; justify-content: center; border-bottom: 1px solid #ddd; }
     .search-box { width: 100%; max-width: 600px; position: relative; }
-    .search-box input { width: 100%; padding: 10px 40px 10px 15px; border-radius: 25px; border: 2px solid #1abc9c; outline: none; font-size: 14px; }
+    .search-box input { box-sizing: border-box; width: 100%; padding: 10px 40px 10px 15px; border-radius: 25px; border: 2px solid #1abc9c; outline: none; font-size: 14px; }
 
     /* Ticker */
     .ticker { background: #1abc9c; color: #fff; overflow: hidden; white-space: nowrap; padding: 10px; font-size: 14px; }
@@ -55,7 +100,7 @@
 
     /* --- 3. LAYOUT --- */
     .container { display: grid; grid-template-columns: 3fr 1.2fr; gap: 20px; max-width: 1200px; margin: 20px auto; padding: 0 20px; min-height: 100vh; }
-    @media (max-width: 850px) { .container { grid-template-columns: 1fr; } }
+    @media (max-width: 850px) { .container { grid-template-columns: minmax(0, 1fr); } }
 
     /* Auth UI */
     #authSection { display: none; max-width: 400px; margin: 20px auto; background: #fff; padding: 30px; border-radius: 12px; border: 2px solid #1abc9c; box-shadow: 0 10px 30px rgba(0,0,0,0.1); text-align: center; }
@@ -100,28 +145,62 @@
     footer a { color: #1abc9c; text-decoration: none; margin: 0 10px; font-size: 14px; }
 
     /* Iframe Styling */
-    #frameContainer { display: none; width: 100%; height: 800px; margin-bottom: 25px; }
-    #contentFrame { width: 100%; height: 100%; border: 2px solid #1abc9c; border-radius: 12px; background: white; }
+    #frameContainer { display: none; position: fixed; inset: 0; height: 100vh; height: 100dvh; z-index: 2000; background: #fff; flex-direction: column; }
+    .frame-bar { display: flex; align-items: center; gap: 12px; padding: 8px 12px; background: #2c3e50; color: #fff; font-weight: bold; font-size: 14px; }
+    .frame-bar button { padding: 8px 16px; background: #e74c3c; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+    #contentFrame { flex: 1; width: 100%; border: 0; background: #fff; }
+    /* --- App layout: fixed header + menu --- */
+    #topbar { position: sticky; top: 0; z-index: 2100; box-shadow: 0 2px 8px rgba(0,0,0,.18); }
+    #topbar header { padding: 10px 16px; box-shadow: none; }
+    #topbar header h1 { font-size: 1.6em; margin: 0; }
+    #topbar header p { margin: 2px 0 0; font-size: 12px; }
+    #topbar nav { position: static; flex-wrap: wrap; }
+    #topbar nav > a, #topbar nav > .menu-item > a { padding: 10px 11px; white-space: nowrap; }
+    #navToggle { display: none; }
+    #frameContainer { top: var(--topbar, 110px); height: auto; z-index: 2000; }
+    .frame-bar { padding: 4px 10px; font-size: 13px; }
+    .frame-bar button { padding: 4px 12px; }
+    /* Smooth, blink nahune menu */
+    .sub-menu, nav .sub-menu .sub-menu, nav .sub-menu .sub-menu.flip { transform: translateY(-6px); pointer-events: none; transition: opacity .18s ease, transform .18s ease, visibility 0s .18s; }
+    .menu-item.open > .sub-menu, nav .sub-menu .menu-item.open > .sub-menu { transform: none; pointer-events: auto; transition: opacity .22s ease, transform .28s var(--ease), visibility 0s; }
+    nav .sub-menu a, nav .open > .sub-menu > .sub-inner > .menu-item > a { opacity: 1; transform: none; transition: background-color .15s ease, color .15s ease; }
+    nav .sub-menu a:hover, nav .sub-menu a:focus-visible, nav .sub-menu .open > a { background: #0b5e4e; color: #fff; padding-left: 12px; }
+    @media (min-width: 701px) {
+      .sub-menu .sub-menu { left: 100%; }
+      .sub-menu .sub-menu.flip { left: auto; right: 100%; }
+    }
+    @media (max-width: 700px) {
+      nav .sub-menu, nav .sub-menu .sub-menu, nav .sub-menu .sub-menu.flip { transform: none; transition: grid-template-rows .28s var(--ease), opacity .2s, visibility 0s .28s; }
+      nav .menu-item.open > .sub-menu { transition: grid-template-rows .28s var(--ease), opacity .2s, visibility 0s; }
+    }
+    #feed, #dashboard { animation-duration: .12s; }
+    #frameContainer { animation: none; }
+    @media (max-width: 700px) {
+      #navToggle { display: block; position: absolute; left: 10px; top: 12px; z-index: 2; background: none; border: 1px solid #fff; color: #fff; border-radius: 6px; font-size: 18px; padding: 4px 10px; }
+      #topbar header p { display: none; }
+      #topbar header h1 { font-size: 1.15em; padding: 4px 0; }
+      #topbar nav { display: none; flex-wrap: nowrap; justify-content: flex-start; max-height: 70vh; overflow-y: auto; }
+      #topbar.show-nav nav { display: flex; }
+    }
+    .card { content-visibility: auto; contain-intrinsic-size: auto 420px; }
+    #loadMore { display: none; margin: 0 auto 25px; padding: 10px 24px; border: 0; border-radius: 8px; background: #1abc9c; color: #fff; font-weight: bold; cursor: pointer; }
   </style>
 </head>
 <body>
 
+  <div id="topbar">
   <header>
-    <h1>My Download Hub</h1>
-    <p>Premium Software & Direct Download Community</p>
+    <button id="navToggle" aria-label="Menu" onclick="document.getElementById('topbar').classList.toggle('show-nav')">☰</button>
+    <h1>𝐒𝐨𝐟𝐭-𝐍𝐞𝐩𝐚𝐥 𝐇𝐮𝐛... 𝐏𝐞𝐫𝐟𝐞𝐜𝐭 𝐏𝐚𝐫𝐭𝐧𝐞𝐫 𝐅𝐨𝐫 𝐁𝐮𝐬𝐢𝐧𝐞𝐬𝐬</h1>
+    <p>𝐒𝐨𝐟𝐭𝐰𝐚𝐫𝐞 𝐞𝐤 𝐜𝐥𝐢𝐜𝐤 𝐦𝐚𝐢</p>
   </header>
 
   <nav id="mainNav">
     <a href="#" class="active-link" onclick="showFeed(this)">🏠 Home</a>
-    <a href="https://ekantipur.com/" target="contentFrame" onclick="openIframe(this)">Operating Systems</a>
-    <a href="#" target="contentFrame" onclick="openIframe(this)">Antivirus</a>
-    <a href="#" target="contentFrame" onclick="openIframe(this)">Multimedia</a>
-    <a href="#" target="contentFrame" onclick="openIframe(this)">Graphic Design</a>
-    <a href="#" target="contentFrame" onclick="openIframe(this)">Office Tools</a>
-    <a href="#" target="contentFrame" onclick="openIframe(this)">Video Editing</a>
-    <a href="#" target="contentFrame" onclick="openIframe(this)">Drivers</a>
+    <a href="#" id="dashBtn" style="display:none" onclick="openDashboard(this); return false;">🛠 Admin Dashboard</a>
     <a href="#" class="nav-auth-btn" id="authBtn" onclick="toggleAuthUI()">Login / Signup</a>
   </nav>
+  </div>
 
   <div class="search-container">
     <div class="search-box">
@@ -130,7 +209,7 @@
   </div>
 
   <div class="ticker">
-    <span>
+    <span id="tickerText">
       <a href="#">🚀 New: Adobe Master Collection 2026</a>
       <a href="#">🔥 Windows 11 Enterprise 24H2</a>
       <a href="#">🛡️ ESET Smart Security Premium</a>
@@ -143,15 +222,6 @@
       <input type="email" id="lEmail" placeholder="Email Address">
       <input type="password" id="lPass" placeholder="Password">
       <button onclick="handleLogin()" style="width:100%; padding:12px; background:#1abc9c; color:white; border:none; border-radius:8px; cursor:pointer; font-weight:bold;">Access Hub</button>
-      <p style="font-size:12px; margin-top:15px; cursor:pointer;" onclick="switchAuth('signup')">Don't have an account? Create one</p>
-    </div>
-    <div id="signupForm" style="display:none;">
-      <h2 style="color:#1abc9c">Register</h2>
-      <input type="text" id="sName" placeholder="Your Name">
-      <input type="email" id="sEmail" placeholder="Email Address">
-      <input type="password" id="sPass" placeholder="Password">
-      <button onclick="handleSignup()" style="width:100%; padding:12px; background:#1abc9c; color:white; border:none; border-radius:8px; cursor:pointer; font-weight:bold;">Sign Up</button>
-      <p style="font-size:12px; margin-top:15px; cursor:pointer;" onclick="switchAuth('login')">Already a member? Login</p>
     </div>
   </div>
 
@@ -166,12 +236,30 @@
         </div>
       </div>
 
+      <div id="dashboard">
+        <h2 style="margin-top:0">🛠 Admin Dashboard</h2>
+        <h3>Menu ra Sub menu</h3>
+        <p><button id="addMainMenu">＋ Naya main menu</button></p>
+        <div id="menuTree"></div>
+        <h3>Ticker (chalne news)</h3>
+        <p><button id="addTicker">＋ Thapne</button></p>
+        <div id="tickerTree"></div>
+        <h3>Top Downloads</h3>
+        <p><button id="addTop">＋ Thapne</button></p>
+        <div id="topTree"></div>
+        <p style="font-size:13px">Post publish/delete Home ma, member ban/unban daya patti ko list ma.</p>
+      </div>
+
       <div id="frameContainer">
-        <iframe id="contentFrame" name="contentFrame"></iframe>
-        <button onclick="closeFrame()" style="margin-top:10px; padding:10px 20px; background:#e74c3c; color:white; border:none; border-radius:8px; cursor:pointer; font-weight:bold;">← Back to Software Feed</button>
+        <div class="frame-bar">
+          <button onclick="closeFrame()">← Back</button>
+          <span id="frameTitle"></span>
+        </div>
+        <iframe id="contentFrame" name="contentFrame" sandbox="allow-scripts allow-same-origin allow-forms allow-downloads" allow="fullscreen" allowfullscreen></iframe>
       </div>
 
       <div id="feed"></div>
+      <button id="loadMore">Purano post herne</button>
     </main>
 
     <aside>
@@ -191,10 +279,9 @@
 
       <div class="sidebar-box">
         <h4 style="border-bottom:2px solid #1abc9c; padding-bottom:5px;">Top Downloads</h4>
-        <ul style="list-style:none; padding:0; font-size:13px; line-height:2.2;">
+        <ul id="topList" style="list-style:none; padding:0; font-size:13px; line-height:2.2;">
           <li>✅ IDM 6.42 Build 25</li>
           <li>✅ Adobe Photoshop 2026</li>
-          <li>✅ Windows 10/11 Activator</li>
           <li>✅ MS Office 2024</li>
         </ul>
       </div>
@@ -225,23 +312,293 @@
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getDatabase(app);
-    const ADMIN_EMAIL = "admin@gmail.com";
+    const ADMIN_EMAIL = "dreamwaver820@gmail.com";
 
     let currentUser = null;
+    // Browser cache: pachillo data turuntai dekhaune, Firebase bata aayepachi aafai update
+    const readCache = k => { try { return JSON.parse(localStorage.getItem('hub_' + k)); } catch { return null; } };
+    const writeCache = (k, v) => { try { localStorage.setItem('hub_' + k, JSON.stringify(v)); } catch { try { localStorage.removeItem('hub_' + k); } catch {} } };
+    let stopPosts = null, stopUsers = null, postLimit = 20;
+    const isAdmin = () => !!currentUser && currentUser.email === ADMIN_EMAIL;
+    const esc = v => String(v ?? "").replace(/[&<>"']/g, ch => `&#${ch.charCodeAt(0)};`);
     let postImageBase64 = "";
     let allPostsData = [];
 
+    // --- Menu System (Sub menu, Sub-sub menu) ---
+    const item = (n, u = "", c = []) => ({ n, u, c });
+    const group = (name, subs, url = "") => item(name, url, subs.map(x => item(x)));
+    const defaultMenus = [
+      group("Operating Systems", ["Windows 11", "Windows 10", "Linux", "macOS", "Server OS"], "https://ekantipur.com/"),
+      group("Antivirus", ["ESET", "Kaspersky", "Avast", "Bitdefender", "McAfee"]),
+      group("Multimedia", ["Media Players", "Audio Editors", "Converters", "Screen Recorders", "Codecs"]),
+      group("Graphic Design", ["Photoshop", "Illustrator", "CorelDRAW", "InDesign", "Figma"]),
+      group("Office Tools", ["MS Office", "WPS Office", "PDF Tools", "Nepali Typing", "Accounting"]),
+      group("Video Editing", ["Premiere Pro", "After Effects", "Filmora", "DaVinci Resolve", "CapCut"]),
+      group("Drivers", ["Printer Drivers", "Graphics Drivers", "Sound Drivers", "Network Drivers", "USB Drivers"])
+    ];
+    let menus = defaultMenus;
+    let menusLoaded = false;
+
+    // Firebase le khali array hataudinchha, tesaile feri thapne
+    const normalize = list => Object.values(list || {}).map(m => item(m.n, m.u || "", normalize(m.c)));
+    if (readCache('menus')) menus = normalize(readCache('menus'));
+    const safeUrl = u => /^https?:\/\//i.test(u) ? u : "";
+
+    const hoverMode = window.matchMedia('(hover: hover) and (min-width: 701px)');
+    const closeItem = w => [w, ...w.querySelectorAll('.menu-item.open')].forEach(x => {
+      clearTimeout(x.timer);
+      x.classList.remove('open');
+      x.firstElementChild.setAttribute('aria-expanded', 'false');
+    });
+    const closeMenus = () => document.querySelectorAll('#mainNav > .menu-item').forEach(closeItem);
+
+    function openItem(wrap) {
+      clearTimeout(wrap.timer);
+      [...wrap.parentElement.children].forEach(x => { if (x !== wrap && x.classList.contains('menu-item')) closeItem(x); });
+      const sub = wrap.querySelector(':scope > .sub-menu');
+      if (!sub || wrap.classList.contains('open')) return;
+      const box = wrap.getBoundingClientRect();
+      const nested = wrap.parentElement.id !== 'mainNav';
+      sub.classList.toggle('flip', (nested ? box.right : box.left) + sub.offsetWidth > window.innerWidth - 8);
+      wrap.classList.add('open');
+      wrap.firstElementChild.setAttribute('aria-expanded', 'true');
+    }
+
+    function buildMenu(m, depth, index = 0) {
+      const wrap = document.createElement('div');
+      wrap.className = 'menu-item';
+      const a = document.createElement('a');
+      const hasSub = m.c.length > 0;
+      a.href = '#';
+      a.textContent = m.n;
+      a.style.setProperty('--i', index);
+      wrap.appendChild(a);
+      if (hasSub) {
+        const caret = document.createElement('span');
+        caret.className = 'caret';
+        a.appendChild(caret);
+        a.setAttribute('aria-expanded', 'false');
+        const sub = document.createElement('div');
+        sub.className = 'sub-menu';
+        const inner = document.createElement('div');
+        inner.className = 'sub-inner';
+        const own = safeUrl(m.u) ? [item(`${m.n} (main page)`, m.u)] : [];
+        [...own, ...m.c].forEach((child, i) => inner.appendChild(buildMenu(child, depth + 1, i)));
+        sub.appendChild(inner);
+        wrap.appendChild(sub);
+      }
+      // Mouse: arko item ma jada khulne; sapai menu bata bahira gaye matra banda
+      wrap.addEventListener('pointerenter', () => {
+        if (!hoverMode.matches) return;
+        clearTimeout(wrap.timer);
+        openItem(wrap);
+      });
+      if (!depth) wrap.addEventListener('pointerleave', () => {
+        if (!hoverMode.matches) return;
+        wrap.timer = setTimeout(() => closeItem(wrap), 200);
+      });
+      a.addEventListener('keydown', (e) => {
+        const move = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+        if (!move) return;
+        e.preventDefault();
+        if (!depth) {
+          if (!hasSub) return;
+          openItem(wrap);
+          setTimeout(() => wrap.querySelector('.sub-menu a').focus(), 30);
+        } else {
+          const next = move > 0 ? wrap.nextElementSibling : wrap.previousElementSibling;
+          if (next) next.firstElementChild.focus();
+        }
+      });
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const url = safeUrl(m.u);
+        if (hasSub) {
+          if (wrap.classList.contains('open') && (!hoverMode.matches || e.detail === 0)) closeItem(wrap);
+          else openItem(wrap);
+        } else {
+          closeMenus();
+          if (!url) return alert("Yo menu ma link thapiyeko chhaina.");
+        }
+        if (url && !hasSub) {
+          closeMenus();
+          openIframe(url, m.n);
+        }
+      });
+      return wrap;
+    }
+
+    function renderNav() {
+      const nav = document.getElementById('mainNav');
+      nav.querySelectorAll(':scope > .menu-item').forEach(x => x.remove());
+      const authBtn = document.getElementById('authBtn');
+      menus.forEach(m => nav.insertBefore(buildMenu(m, 0), authBtn));
+    }
+
+    async function saveMenus() {
+      renderNav();
+      renderMenuTree();
+      try { await set(ref(db, 'menus'), menus); }
+      catch (err) { alert("Menu save bhayena: " + err.message); }
+    }
+
+    const canEdit = () => {
+      if (!isAdmin()) return false;
+      if (!menusLoaded) { alert("Database bata menu load bhayeko chhaina. Firebase rules check garnuhos."); return false; }
+      return true;
+    };
+
+    function askItem(old = item("")) {
+      const n = prompt("Menu ko naam:", old.n);
+      if (!n || !n.trim()) return null;
+      const u = prompt("Link (https://...). Link nabhaye khali chhodnuhos:", old.u);
+      if (u === null) return null;
+      if (u.trim() && !safeUrl(u.trim())) { alert("Link http:// wa https:// bata suru hunuparchha."); return null; }
+      return item(n.trim(), u.trim(), old.c);
+    }
+
+    function addTo(list) {
+      if (!canEdit()) return;
+      const m = askItem();
+      if (m) { list.push(m); saveMenus(); }
+    }
+
+    function buildTree(list) {
+      const ul = document.createElement('ul');
+      list.forEach((m, i) => {
+        const li = document.createElement('li');
+        const row = document.createElement('div');
+        row.className = 'menu-row';
+        const name = document.createElement('span');
+        name.textContent = m.n + (m.u ? ' 🔗' : '');
+        row.appendChild(name);
+        const button = (label, fn) => {
+          const b = document.createElement('button');
+          b.textContent = label;
+          b.onclick = fn;
+          row.appendChild(b);
+        };
+        button('＋ Sub menu', () => addTo(m.c));
+        button('Edit', () => {
+          if (!canEdit()) return;
+          const next = askItem(m);
+          if (next) { list[i] = next; saveMenus(); }
+        });
+        button('－ Hataune', () => {
+          if (!canEdit()) return;
+          if (list === menus && menus.length === 1) return alert("Kamtima euta main menu chahinchha.");
+          if (confirm(`"${m.n}" ra yesbhitra ka sabai sub menu delete garne?`)) { list.splice(i, 1); saveMenus(); }
+        });
+        li.appendChild(row);
+        if (m.c.length) li.appendChild(buildTree(m.c));
+        ul.appendChild(li);
+      });
+      return ul;
+    }
+
+    function renderMenuTree() {
+      document.getElementById('menuTree').replaceChildren(buildTree(menus));
+    }
+
+    // --- Ticker ra Top Downloads ---
+    function setupList(key, defaults, treeId, addId, show) {
+      let list = readCache(key) || defaults, loaded = false;
+      const draw = () => {
+        show(list);
+        document.getElementById(treeId).replaceChildren(...list.map((text, i) => {
+          const row = document.createElement('div');
+          row.className = 'menu-row';
+          const span = document.createElement('span');
+          span.textContent = text;
+          const del = document.createElement('button');
+          del.textContent = '－ Hataune';
+          del.onclick = () => { if (confirm(`"${text}" hataune?`)) save(list.filter((_, j) => j !== i)); };
+          row.append(span, del);
+          return row;
+        }));
+      };
+      const save = async (next) => {
+        if (!isAdmin() || !loaded) return alert("Save garna mildaina. Admin login ra Firebase rules check garnuhos.");
+        try { await set(ref(db, `site/${key}`), { saved: true, items: next }); }
+        catch (err) { alert("Save bhayena: " + err.message); }
+      };
+      document.getElementById(addId).onclick = () => {
+        const text = prompt("Naya item:");
+        if (text && text.trim()) save([...list, text.trim()]);
+      };
+      draw();
+      onValue(ref(db, `site/${key}`), (snap) => {
+        loaded = true;
+        list = snap.val() ? Object.values(snap.val().items || {}) : defaults;
+        writeCache(key, list);
+        draw();
+      }, (err) => console.warn("Load bhayena:", err.message));
+    }
+
+    setupList('ticker', ["🚀 New: Adobe Master Collection 2026", "🔥 Windows 11 Enterprise 24H2", "🛡️ ESET Smart Security Premium"], 'tickerTree', 'addTicker', list => {
+      document.getElementById('tickerText').replaceChildren(...list.map(t => {
+        const a = document.createElement('a'); a.href = '#'; a.textContent = t; return a;
+      }));
+    });
+    setupList('top', ["IDM 6.42 Build 25", "Adobe Photoshop 2026", "MS Office 2024"], 'topTree', 'addTop', list => {
+      document.getElementById('topList').replaceChildren(...list.map(t => {
+        const li = document.createElement('li'); li.textContent = '✅ ' + t; return li;
+      }));
+    });
+
+    document.getElementById('addMainMenu').onclick = () => addTo(menus);
+    document.addEventListener('click', closeMenus);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenus(); });
+    renderNav();
+    renderMenuTree();
+    onValue(ref(db, 'menus'), (snap) => {
+      menusLoaded = true;
+      menus = snap.val() ? normalize(snap.val()) : normalize(defaultMenus);
+      writeCache('menus', menus);
+      renderNav();
+      renderMenuTree();
+    }, (err) => console.warn("Menu load bhayena:", err.message));
+
     // --- Iframe Logic (New) ---
-    window.openIframe = (el) => {
+    window.openDashboard = (el) => {
+        if (!isAdmin()) return;
         setActive(el);
+        closeFrame();
+        hideMobileNav();
         document.getElementById('feed').style.display = 'none';
         document.getElementById('adminBox').style.display = 'none';
-        document.getElementById('frameContainer').style.display = 'block';
+        document.getElementById('dashboard').style.display = 'block';
     };
+
+    const fitFrame = () => document.documentElement.style.setProperty('--topbar', document.getElementById('topbar').offsetHeight + 'px');
+    window.addEventListener('resize', fitFrame);
+    const hideMobileNav = () => document.getElementById('topbar').classList.remove('show-nav');
+    const hideFrame = () => {
+        document.getElementById('frameContainer').style.display = 'none';
+        document.body.style.overflow = '';
+        document.getElementById('contentFrame').contentWindow.location.replace('about:blank');
+    };
+
+    window.openIframe = (url, title) => {
+        document.getElementById('frameTitle').textContent = title;
+        document.getElementById('contentFrame').contentWindow.location.replace(url);
+        hideMobileNav();
+        document.getElementById('authSection').style.display = 'none';
+        window.scrollTo(0, 0);
+        fitFrame();
+        document.getElementById('frameContainer').style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+        if (!history.state?.frame) history.pushState({ frame: true }, '');
+    };
+    // Phone/browser ko back button le pani banda hune
+    window.addEventListener('popstate', hideFrame);
 
     window.showFeed = (el) => {
         setActive(el);
-        document.getElementById('frameContainer').style.display = 'none';
+        if (document.getElementById('frameContainer').style.display === 'flex') closeFrame();
+        hideMobileNav();
+        document.getElementById('dashboard').style.display = 'none';
         document.getElementById('feed').style.display = 'block';
         if(currentUser && currentUser.email === ADMIN_EMAIL) {
             document.getElementById('adminBox').style.display = 'block';
@@ -249,8 +606,8 @@
     };
 
     window.closeFrame = () => {
-        const homeBtn = document.querySelector('#mainNav a:first-child');
-        showFeed(homeBtn);
+        hideFrame();
+        if (history.state?.frame) history.back();
     };
 
     const compressImg = (b64, w = 600) => {
@@ -273,6 +630,7 @@
     };
 
     window.toggleAuthUI = () => {
+      if (!currentUser) { if (document.getElementById('frameContainer').style.display === 'flex') closeFrame(); hideMobileNav(); window.scrollTo(0, 0); }
       if(currentUser) {
          if(confirm("Logout garna chahannuhuncha?")) {
              update(ref(db, `users/${currentUser.uid}`), { online: false });
@@ -284,52 +642,41 @@
       }
     };
 
-    window.switchAuth = (m) => {
-      document.getElementById('loginForm').style.display = m==='login'?'block':'none';
-      document.getElementById('signupForm').style.display = m==='signup'?'block':'none';
-    };
-
     window.handleLogin = () => {
       const e = document.getElementById('lEmail').value, p = document.getElementById('lPass').value;
       if(!e || !p) return alert("Email ra Password halnuhos.");
       signInWithEmailAndPassword(auth, e, p).catch(err => alert("Error: " + err.message));
     };
 
-    window.handleSignup = async () => {
-      const n = document.getElementById('sName').value, e = document.getElementById('sEmail').value, p = document.getElementById('sPass').value;
-      if(!n || !e || !p) return alert("Sabhai field bharnuhos.");
-      try {
-        const r = await createUserWithEmailAndPassword(auth, e, p);
-        await updateProfile(r.user, { displayName: n });
-        await set(ref(db, `users/${r.user.uid}`), { 
-            name: n, 
-            email: e,
-            avatar: "https://cdn-icons-png.flaticon.com/512/149/149071.png",
-            verified: true,
-            isBanned: false,
-            online: true
-        });
-        alert("Account safalata purwak khuliyo!");
-      } catch(err) { alert(err.message); }
-    };
-
     onAuthStateChanged(auth, async (u) => {
       currentUser = u;
+      document.getElementById('dashBtn').style.display = isAdmin() ? 'flex' : 'none';
+      if (!isAdmin()) showFeed(document.querySelector('#mainNav a'));
       const b = document.getElementById('authBtn');
       if(u) {
+        const cached = readCache('posts');
+        if (cached) { allPostsData = cached; renderPosts(cached); }
+        else document.getElementById('feed').innerHTML = "<p style='text-align:center; padding:40px;'>Load hudai cha...</p>";
+        if (readCache('users')) renderUsers(readCache('users'));
+        fetchPosts();
+        fetchUsers();
         const userRef = ref(db, `users/${u.uid}`);
+        const mine = await get(userRef);
+        if (isAdmin() && !mine.child('name').exists()) {
+          await set(userRef, { name: "Admin", email: u.email, avatar: "https://cdn-icons-png.flaticon.com/512/149/149071.png", verified: true, isBanned: false, online: true });
+        }
         update(userRef, { online: true });
         onDisconnect(userRef).update({ online: false });
 
         onValue(userRef, (snap) => {
           const userData = snap.val();
           if(userData) {
-            if(userData.isBanned) {
+            if(userData.isBanned && !isAdmin()) {
               alert("Tapai ko account block gariyeko chha!");
               signOut(auth);
               return;
             }
-            document.getElementById('userNameDisplay').innerHTML = `${userData.name} <span class="status-dot online"></span>`;
+            document.getElementById('userNameDisplay').innerHTML = `${esc(userData.name)} <span class="status-dot online"></span>`;
             document.getElementById('userAvatar').src = userData.avatar;
           }
         });
@@ -338,10 +685,10 @@
         document.getElementById('authSection').style.display = 'none';
         document.getElementById('profileBox').style.display = 'block';
         document.getElementById('adminBox').style.display = (u.email === ADMIN_EMAIL ? 'block' : 'none');
-        
-        fetchPosts();
-        fetchUsers();
       } else {
+        stopPosts?.(); stopUsers?.(); stopPosts = stopUsers = null;
+        allPostsData = []; writeCache('posts', null); writeCache('users', null);
+        document.getElementById('loadMore').style.display = 'none';
         b.innerText = "Login / Signup";
         document.getElementById('profileBox').style.display = 'none';
         document.getElementById('adminBox').style.display = 'none';
@@ -351,11 +698,17 @@
     });
 
     function fetchUsers() {
-        onValue(ref(db, 'users'), (snap) => {
+        stopUsers?.();
+        stopUsers = onValue(ref(db, 'users'), (snap) => {
+            if (currentUser) writeCache('users', snap.val());
+            renderUsers(snap.val());
+        });
+    }
+
+    function renderUsers(data) {
             const list = document.getElementById('registeredUsersList');
             const countSpan = document.getElementById('userCount');
             list.innerHTML = "";
-            const data = snap.val();
             if(data) {
                 const keys = Object.keys(data);
                 countSpan.innerText = keys.length;
@@ -367,9 +720,9 @@
                     list.innerHTML += `
                         <div class="user-list-item">
                             <div class="user-meta">
-                                <img src="${u.avatar}" class="user-list-img">
+                                <img src="${esc(u.avatar)}" class="user-list-img">
                                 <span style="${u.isBanned ? 'text-decoration: line-through; color: red;' : ''}">
-                                  ${u.name} ${u.verified ? '<span class="verified-badge">✔</span>' : ''}
+                                  ${esc(u.name)} ${u.verified ? '<span class="verified-badge">✔</span>' : ''}
                                   <span class="status-dot ${statusClass}"></span>
                                 </span>
                             </div>
@@ -381,7 +734,6 @@
                         </div>`;
                 });
             }
-        });
     }
 
     window.toggleBan = (uid, status) => {
@@ -410,23 +762,37 @@
     };
 
     function fetchPosts() {
-      onValue(ref(db, 'posts'), (snap) => {
-        const data = snap.val();
-        if(data) {
-            allPostsData = Object.keys(data).map(key => ({ id: key, ...data[key] })).reverse();
-            renderPosts(allPostsData);
-        }
+      stopPosts?.();
+      const source = postLimit ? query(ref(db, 'posts'), limitToLast(postLimit)) : ref(db, 'posts');
+      stopPosts = onValue(source, (snap) => {
+        const data = snap.val() || {};
+        allPostsData = Object.keys(data).map(key => ({ id: key, ...data[key] })).reverse();
+        writeCache('posts', allPostsData.slice(0, 10));
+        document.getElementById('loadMore').style.display = postLimit && allPostsData.length >= postLimit ? 'block' : 'none';
+        showPosts();
       });
     }
+    document.getElementById('loadMore').onclick = () => { postLimit += 20; fetchPosts(); };
 
+    function showPosts() {
+      const q = document.getElementById('postSearch').value.toLowerCase();
+      renderPosts(q ? allPostsData.filter(p => (p.text || "").toLowerCase().includes(q)) : allPostsData);
+    }
+
+    let searchTimer;
     window.handleSearch = () => {
-        const queryStr = document.getElementById('postSearch').value.toLowerCase();
-        const filtered = allPostsData.filter(p => p.text.toLowerCase().includes(queryStr));
-        renderPosts(filtered);
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        if (!currentUser) return;
+        // Search garda purana sabai post load garne
+        if (postLimit && document.getElementById('postSearch').value) { postLimit = 0; fetchPosts(); }
+        else showPosts();
+      }, 200);
     };
 
     function renderPosts(posts) {
         const feed = document.getElementById('feed');
+        const typed = [...feed.querySelectorAll('input[id^="cinp-"]')].filter(i => i.value).map(i => [i.id, i.value, i === document.activeElement]);
         feed.innerHTML = posts.length ? "" : "<p style='text-align:center; padding:20px;'>Software not found.</p>";
         posts.forEach(p => {
             const pid = p.id;
@@ -436,13 +802,13 @@
             div.innerHTML = `
               <div class="card-header">
                 <div class="user-info">
-                    <img src="${p.avatar}" class="user-img">
-                    <b>${p.author} <span class="verified-badge">✔</span></b>
+                    <img src="${esc(p.avatar)}" class="user-img">
+                    <b>${esc(p.author)} <span class="verified-badge">✔</span></b>
                 </div>
                 ${(currentUser && currentUser.email === ADMIN_EMAIL ? `<button onclick="window.delP('${pid}')" style="border:none; background:none; cursor:pointer;">🗑️</button>` : '')}
               </div>
-              <p>${p.text}</p>
-              ${p.image ? `<img src="${p.image}" class="card-media">` : ''}
+              <p>${esc(p.text)}</p>
+              ${p.image ? `<img src="${esc(p.image)}" class="card-media" loading="lazy" decoding="async">` : ''}
               <div class="actions">
                 <button class="action-btn" onclick="window.lkP('${pid}')">❤️ ${p.likes || 0}</button>
                 <span class="action-btn">💬 ${cCount} Comments</span>
@@ -459,9 +825,13 @@
               const list = document.getElementById(`clist-${pid}`);
               Object.keys(p.comments).forEach(cid => {
                 const c = p.comments[cid];
-                list.innerHTML += `<div class="comment-item"><b>${c.user}:</b> ${c.text}</div>`;
+                list.innerHTML += `<div class="comment-item"><b>${esc(c.user)}:</b> ${esc(c.text)}</div>`;
               });
             }
+        });
+        typed.forEach(([id, value, focused]) => {
+            const input = document.getElementById(id);
+            if (input) { input.value = value; if (focused) input.focus({ preventScroll: true }); }
         });
     }
 
