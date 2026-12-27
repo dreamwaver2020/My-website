@@ -736,4 +736,496 @@
           [list[i - 1], list[i]] = [list[i], list[i - 1]];
           saveMenus();
         });
-        button('＋ S
+        button('＋ Sub menu', () => addTo(m.c));
+        button('Edit', () => {
+          if (!canEdit()) return;
+          const next = askItem(m);
+          if (next) { list[i] = next; saveMenus(); }
+        });
+        button('－ Hataune', () => {
+          if (!canEdit()) return;
+          if (list === menus && menus.length === 1) return alert("Kamtima euta main menu chahinchha.");
+          if (confirm(`"${m.n}" ra yesbhitra ka sabai sub menu delete garne?`)) { list.splice(i, 1); saveMenus(); }
+        });
+        li.appendChild(row);
+        if (m.c.length) li.appendChild(buildTree(m.c));
+        ul.appendChild(li);
+      });
+      return ul;
+    }
+
+    function renderMenuTree() {
+      document.getElementById('menuTree').replaceChildren(buildTree(menus));
+    }
+
+    // --- Ticker, Top Downloads, Footer ra Text ---
+    const toItem = x => typeof x === 'string' ? item(x) : item(x.n, x.u || "", [], x.t || "");
+    const linksIn = id => [...document.getElementById(id).querySelectorAll('a')].map(a => item(a.textContent.trim(), htmlUrl(a), [], a.target));
+    const htmlLists = { ticker: linksIn('tickerText'), top: linksIn('topList'), footer: linksIn('footLinks') };
+    const link = m => {
+      const a = document.createElement('a');
+      a.textContent = m.n;
+      a.setAttribute('href', safeUrl(m.u));
+      if (m.t) { a.target = m.t; a.rel = 'noopener'; }
+      return a;
+    };
+
+    function setupList(key, treeId, addId, show) {
+      let list = htmlLists[key], loaded = false, raw = null;
+      const apply = () => {
+        list = withHtml(htmlLists[key], raw && Object.values(raw.items || {}).map(toItem), key + '>');
+        draw();
+      };
+      redraws.push(() => { if (loaded) apply(); });
+      const save = async next => {
+        if (!isAdmin() || !loaded) return alert("Save garna mildaina. Admin login ra Firebase rules check garnuhos.");
+        try { await set(ref(db, `site/${key}`), { saved: true, items: next }); }
+        catch (err) { alert("Save bhayena: " + err.message); }
+      };
+      const draw = () => {
+        show(list);
+        document.getElementById(treeId).replaceChildren(...list.map((m, i) => {
+          const row = document.createElement('div');
+          row.className = 'menu-row';
+          const span = document.createElement('span');
+          span.textContent = m.n + (m.u ? ' 🔗' : '');
+          const edit = document.createElement('button'), del = document.createElement('button');
+          edit.textContent = 'Edit';
+          edit.onclick = () => { const next = askItem(m); if (next) save(list.map((x, j) => j === i ? next : x)); };
+          del.textContent = '－ Hataune';
+          del.onclick = () => { if (confirm(`"${m.n}" hataune?`)) save(list.filter((_, j) => j !== i)); };
+          row.append(span, edit, del);
+          return row;
+        }));
+      };
+      document.getElementById(addId).onclick = () => { const m = askItem(); if (m) save([...list, m]); };
+      draw();
+      onValue(ref(db, `site/${key}`), snap => {
+        loaded = true;
+        raw = snap.val();
+        apply();
+      }, err => console.warn("Load bhayena:", err.message));
+    }
+
+    setupList('ticker', 'tickerTree', 'addTicker', l => document.getElementById('tickerText').replaceChildren(...l.map(link)));
+    setupList('top', 'topTree', 'addTop', l => document.getElementById('topList').replaceChildren(...l.map(m => {
+      const li = document.createElement('li'), a = link(m);
+      a.style.cssText = 'color:inherit; text-decoration:none';
+      li.append('✅ ', a);
+      return li;
+    })));
+    setupList('footer', 'footTree', 'addFoot', l => document.getElementById('footLinks').replaceChildren(...l.map(link)));
+
+    const textEls = [...document.querySelectorAll('[data-edit]')];
+    const htmlTexts = Object.fromEntries(textEls.map(el => [el.dataset.edit, el.textContent.trim()]));
+    onValue(ref(db, 'site/texts'), snap => {
+      const saved = snap.val() || {};
+      textEls.forEach(el => el.textContent = textFor(el.dataset.edit, saved[el.dataset.edit]));
+    });
+    document.getElementById('textTree').replaceChildren(...textEls.map(el => {
+      const b = document.createElement('button');
+      b.textContent = 'Edit: ' + el.dataset.edit;
+      b.onclick = async () => {
+        const v = prompt("Naya text:", el.textContent);
+        if (!isAdmin() || v === null || !v.trim()) return;
+        try { await set(ref(db, `site/texts/${el.dataset.edit}`), v.trim()); }
+        catch (err) { alert("Save bhayena: " + err.message); }
+      };
+      return b;
+    }));
+
+    onValue(ref(db, 'site/htmlSync'), snap => {
+      htmlSeen = JSON.parse(snap.val() || '[]');
+      redraws.forEach(fn => fn());
+      if (menusLoaded) {
+        menus = withHtml(defaultMenus, dbMenus && normalize(dbMenus), 'menu>');
+        renderNav();
+        renderMenuTree();
+      }
+    });
+    // text: HTML ma badaleko cha bhane tyahi dekhaune
+    const textFor = (key, saved) => {
+      const old = new Map(htmlSeen).get('text>' + key);
+      return old !== undefined && old !== htmlTexts[key] ? htmlTexts[key] : saved ?? htmlTexts[key];
+    };
+
+    // HTML ma thapeko / badaleko kura admin login huda Firebase ma sync huncha.
+    // Dashboard bata hatayeko item feri aaudaina.
+    function merge(html, list, path, seen) {
+      // HTML bata hatayeko item website bata pani hataune
+      for (let i = list.length - 1; i >= 0; i--) {
+        const key = path + list[i].n;
+        if (seen.has(key) && !html.some(h => h.n === list[i].n)) list.splice(i, 1);
+      }
+      html.forEach(h => {
+        const key = path + h.n;
+        let d = list.find(x => x.n === h.n);
+        if (!seen.has(key)) {
+          if (!d) list.push(d = item(h.n, h.u, [], h.t));
+          else if (h.u && !d.u) Object.assign(d, { u: h.u, t: h.t });
+        } else if (d && seen.get(key) !== h.u) Object.assign(d, { u: h.u, t: h.t });
+        seen.set(key, h.u);
+        if (d) merge(h.c, d.c, key + '>', seen);
+      });
+      return list;
+    }
+
+    async function syncHtml() {
+      try {
+        const seen = new Map(JSON.parse((await get(ref(db, 'site/htmlSync'))).val() || '[]'));
+        const stored = (await get(ref(db, 'menus'))).val();
+        const next = normalize(stored || []);
+        merge(defaultMenus, next, 'menu>', seen);
+        await set(ref(db, 'menus'), next);
+        for (const [key, html] of Object.entries(htmlLists)) {
+          const val = (await get(ref(db, `site/${key}`))).val();
+          const list = val ? Object.values(val.items || {}).map(toItem) : [];
+          merge(html, list, key + '>', seen);
+          await set(ref(db, `site/${key}`), { saved: true, items: list });
+        }
+        for (const [key, text] of Object.entries(htmlTexts)) {
+          const id = 'text>' + key;
+          if (seen.has(id) && seen.get(id) !== text) await set(ref(db, `site/texts/${key}`), text);
+          seen.set(id, text);
+        }
+        await set(ref(db, 'site/htmlSync'), JSON.stringify([...seen]));
+      } catch (err) { alert("HTML sync bhayena: " + err.message); }
+    }
+
+    // Khali href="" link click garda page reload nahos
+    document.addEventListener('click', e => {
+      if (e.target.closest('a[href=""], a[href="URL-YAHAN"]')) { e.preventDefault(); alert("Yo link ma URL thapiyeko chhaina."); }
+    });
+
+    document.getElementById('addMainMenu').onclick = () => addTo(menus);
+    document.addEventListener('click', closeMenus);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenus(); });
+    renderNav();
+    renderMenuTree();
+    onValue(ref(db, 'menus'), (snap) => {
+      menusLoaded = true;
+      dbMenus = snap.val();
+      menus = withHtml(defaultMenus, dbMenus && normalize(dbMenus), 'menu>');
+      writeCache('menus', menus);
+      renderNav();
+      renderMenuTree();
+    }, (err) => console.warn("Menu load bhayena:", err.message));
+
+    // --- Iframe Logic (New) ---
+    window.openDashboard = (el) => {
+        if (!isAdmin()) return;
+        setActive(el);
+        closeFrame();
+        hideMobileNav();
+        document.getElementById('feed').style.display = 'none';
+        document.getElementById('adminBox').style.display = 'none';
+        document.getElementById('dashboard').style.display = 'block';
+    };
+
+    const fitFrame = () => document.documentElement.style.setProperty('--topbar', document.getElementById('topbar').offsetHeight + 'px');
+    window.addEventListener('resize', fitFrame);
+    const hideMobileNav = () => document.getElementById('topbar').classList.remove('show-nav');
+    const hideFrame = () => {
+        document.getElementById('frameContainer').style.display = 'none';
+        document.body.style.overflow = '';
+        document.getElementById('contentFrame').contentWindow.location.replace('about:blank');
+    };
+
+    window.openIframe = (url, title) => {
+        document.getElementById('frameTitle').textContent = title;
+        document.getElementById('contentFrame').contentWindow.location.replace(url);
+        hideMobileNav();
+        document.getElementById('authSection').style.display = 'none';
+        window.scrollTo(0, 0);
+        fitFrame();
+        document.getElementById('frameContainer').style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+        if (!history.state?.frame) history.pushState({ frame: true }, '');
+    };
+    // Phone/browser ko back button le pani banda hune
+    window.addEventListener('popstate', hideFrame);
+
+    window.showFeed = (el) => {
+        setActive(el);
+        if (document.getElementById('frameContainer').style.display === 'flex') closeFrame();
+        hideMobileNav();
+        document.getElementById('dashboard').style.display = 'none';
+        document.getElementById('feed').style.display = 'block';
+        if(currentUser && currentUser.email === ADMIN_EMAIL) {
+            document.getElementById('adminBox').style.display = 'block';
+        }
+    };
+
+    window.closeFrame = () => {
+        hideFrame();
+        if (history.state?.frame) history.back();
+    };
+
+    const compressImg = (b64, w = 600) => {
+      return new Promise(res => {
+        const i = new Image(); i.src = b64;
+        i.onload = () => {
+          const c = document.createElement('canvas');
+          const s = w / i.width;
+          c.width = w; c.height = i.height * s;
+          const ctx = c.getContext('2d');
+          ctx.drawImage(i, 0, 0, c.width, c.height);
+          res(c.toDataURL('image/jpeg', 0.7));
+        };
+      });
+    };
+
+    window.setActive = (el) => {
+      document.querySelectorAll('#mainNav a').forEach(a => a.classList.remove('active-link'));
+      el.classList.add('active-link');
+    };
+
+    window.toggleAuthUI = () => {
+      if (!currentUser) { if (document.getElementById('frameContainer').style.display === 'flex') closeFrame(); hideMobileNav(); window.scrollTo(0, 0); }
+      if(currentUser) {
+         if(confirm("Logout garna chahannuhuncha?")) {
+             update(ref(db, `users/${currentUser.uid}`), { online: false });
+             signOut(auth);
+         }
+      } else {
+        const s = document.getElementById('authSection');
+        s.style.display = (s.style.display === 'block' ? 'none' : 'block');
+      }
+    };
+
+    window.handleLogin = () => {
+      const e = document.getElementById('lEmail').value, p = document.getElementById('lPass').value;
+      if(!e || !p) return alert("Email ra Password halnuhos.");
+      signInWithEmailAndPassword(auth, e, p).catch(err => alert("Error: " + err.message));
+    };
+
+    onAuthStateChanged(auth, async (u) => {
+      currentUser = u;
+      document.getElementById('dashBtn').style.display = isAdmin() ? 'flex' : 'none';
+      if (!isAdmin()) showFeed(document.querySelector('#mainNav a'));
+      const b = document.getElementById('authBtn');
+      if(u) {
+        const cached = readCache('posts');
+        if (cached) { allPostsData = cached; renderPosts(cached); }
+        else document.getElementById('feed').innerHTML = "<p style='text-align:center; padding:40px;'>Load hudai cha...</p>";
+        if (readCache('users')) renderUsers(readCache('users'));
+        fetchPosts();
+        fetchUsers();
+        if (isAdmin()) syncHtml();
+        const userRef = ref(db, `users/${u.uid}`);
+        const mine = await get(userRef);
+        if (isAdmin() && !mine.child('name').exists()) {
+          await set(userRef, { name: "Admin", email: u.email, avatar: "https://cdn-icons-png.flaticon.com/512/149/149071.png", verified: true, isBanned: false, online: true });
+        }
+        update(userRef, { online: true });
+        onDisconnect(userRef).update({ online: false });
+
+        onValue(userRef, (snap) => {
+          const userData = snap.val();
+          if(userData) {
+            if(userData.isBanned && !isAdmin()) {
+              alert("Tapai ko account block gariyeko chha!");
+              signOut(auth);
+              return;
+            }
+            document.getElementById('userNameDisplay').innerHTML = `${esc(userData.name)} <span class="status-dot online"></span>`;
+            document.getElementById('userAvatar').src = userData.avatar;
+          }
+        });
+
+        b.innerText = "Logout (" + (u.displayName ? u.displayName.split(' ')[0] : 'User') + ")";
+        document.getElementById('authSection').style.display = 'none';
+        document.getElementById('profileBox').style.display = 'block';
+        document.getElementById('adminBox').style.display = (u.email === ADMIN_EMAIL ? 'block' : 'none');
+      } else {
+        stopPosts?.(); stopUsers?.(); stopPosts = stopUsers = null;
+        allPostsData = []; writeCache('posts', null); writeCache('users', null);
+        document.getElementById('loadMore').style.display = 'none';
+        b.innerText = "Login / Signup";
+        document.getElementById('profileBox').style.display = 'none';
+        document.getElementById('adminBox').style.display = 'none';
+        document.getElementById('feed').innerHTML = "<p style='text-align:center; padding:40px;'>Kripaya content herna login garnuhos.</p>";
+        fetchUsers(); 
+      }
+    });
+
+    function fetchUsers() {
+        stopUsers?.();
+        stopUsers = onValue(ref(db, 'users'), (snap) => {
+            if (currentUser) writeCache('users', snap.val());
+            renderUsers(snap.val());
+        });
+    }
+
+    function renderUsers(data) {
+            const list = document.getElementById('registeredUsersList');
+            const countSpan = document.getElementById('userCount');
+            list.innerHTML = "";
+            if(data) {
+                const keys = Object.keys(data);
+                countSpan.innerText = keys.length;
+                keys.forEach(uid => {
+                    const u = data[uid];
+                    const isAdminAction = (currentUser && currentUser.email === ADMIN_EMAIL && u.email !== ADMIN_EMAIL);
+                    const statusClass = u.online ? 'online' : 'offline';
+                    
+                    list.innerHTML += `
+                        <div class="user-list-item">
+                            <div class="user-meta">
+                                <img src="${esc(u.avatar)}" class="user-list-img">
+                                <span style="${u.isBanned ? 'text-decoration: line-through; color: red;' : ''}">
+                                  ${esc(u.name)} ${u.verified ? '<span class="verified-badge">✔</span>' : ''}
+                                  <span class="status-dot ${statusClass}"></span>
+                                </span>
+                            </div>
+                            <div class="admin-controls">
+                                ${isAdminAction ? (u.isBanned ? 
+                                    `<button class="unban-btn" onclick="window.toggleBan('${uid}', false)">UNBAN</button>` : 
+                                    `<button class="ban-btn" onclick="window.toggleBan('${uid}', true)">BAN</button>`) : ''}
+                            </div>
+                        </div>`;
+                });
+            }
+    }
+
+    window.toggleBan = (uid, status) => {
+        if(confirm(status ? "Ban garne?" : "Unban garne?")) {
+            update(ref(db, `users/${uid}`), { isBanned: status });
+        }
+    };
+
+    window.savePost = async () => {
+      const t = document.getElementById('postText').value;
+      if(!t && !postImageBase64) return;
+      const snap = await get(ref(db, `users/${currentUser.uid}`));
+      const uData = snap.val();
+      push(ref(db, 'posts'), {
+        author: uData.name,
+        avatar: uData.avatar,
+        text: t,
+        image: postImageBase64,
+        likes: 0,
+        time: Date.now()
+      }).then(() => {
+        document.getElementById('postText').value = "";
+        document.getElementById('imgPrev').style.display = 'none';
+        postImageBase64 = "";
+      });
+    };
+
+    function fetchPosts() {
+      stopPosts?.();
+      const source = postLimit ? query(ref(db, 'posts'), limitToLast(postLimit)) : ref(db, 'posts');
+      stopPosts = onValue(source, (snap) => {
+        const data = snap.val() || {};
+        allPostsData = Object.keys(data).map(key => ({ id: key, ...data[key] })).reverse();
+        writeCache('posts', allPostsData.slice(0, 10));
+        document.getElementById('loadMore').style.display = postLimit && allPostsData.length >= postLimit ? 'block' : 'none';
+        showPosts();
+      });
+    }
+    document.getElementById('loadMore').onclick = () => { postLimit += 20; fetchPosts(); };
+
+    function showPosts() {
+      const q = document.getElementById('postSearch').value.toLowerCase();
+      renderPosts(q ? allPostsData.filter(p => (p.text || "").toLowerCase().includes(q)) : allPostsData);
+    }
+
+    let searchTimer;
+    window.handleSearch = () => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        if (!currentUser) return;
+        // Search garda purana sabai post load garne
+        if (postLimit && document.getElementById('postSearch').value) { postLimit = 0; fetchPosts(); }
+        else showPosts();
+      }, 200);
+    };
+
+    function renderPosts(posts) {
+        const feed = document.getElementById('feed');
+        const typed = [...feed.querySelectorAll('input[id^="cinp-"]')].filter(i => i.value).map(i => [i.id, i.value, i === document.activeElement]);
+        feed.innerHTML = posts.length ? "" : "<p style='text-align:center; padding:20px;'>Software not found.</p>";
+        posts.forEach(p => {
+            const pid = p.id;
+            const cCount = p.comments ? Object.keys(p.comments).length : 0;
+            const div = document.createElement('div');
+            div.className = 'card';
+            div.innerHTML = `
+              <div class="card-header">
+                <div class="user-info">
+                    <img src="${esc(p.avatar)}" class="user-img">
+                    <b>${esc(p.author)} <span class="verified-badge">✔</span></b>
+                </div>
+                ${(currentUser && currentUser.email === ADMIN_EMAIL ? `<span><button onclick="window.editP('${pid}')" style="border:none; background:none; cursor:pointer;">✏️</button><button onclick="window.delP('${pid}')" style="border:none; background:none; cursor:pointer;">🗑️</button></span>` : '')}
+              </div>
+              <p>${esc(p.text)}</p>
+              ${p.image ? `<img src="${esc(p.image)}" class="card-media" loading="lazy" decoding="async">` : ''}
+              <div class="actions">
+                <button class="action-btn" onclick="window.lkP('${pid}')">❤️ ${p.likes || 0}</button>
+                <span class="action-btn">💬 ${cCount} Comments</span>
+              </div>
+              <div class="comment-area">
+                <div id="clist-${pid}"></div>
+                <div class="comment-input-box">
+                  <input type="text" id="cinp-${pid}" placeholder="Write a comment...">
+                  <button onclick="window.adC('${pid}')" style="background:var(--main); color:white; border:none; border-radius:50%; width:30px; height:30px; cursor:pointer;">➤</button>
+                </div>
+              </div>`;
+            feed.appendChild(div);
+            if(p.comments) {
+              const list = document.getElementById(`clist-${pid}`);
+              Object.keys(p.comments).forEach(cid => {
+                const c = p.comments[cid];
+                list.innerHTML += `<div class="comment-item"><b>${esc(c.user)}:</b> ${esc(c.text)}${isAdmin() ? ` <button onclick="window.delC('${pid}','${cid}')" style="border:none; background:none; cursor:pointer;">✖</button>` : ''}</div>`;
+              });
+            }
+        });
+        typed.forEach(([id, value, focused]) => {
+            const input = document.getElementById(id);
+            if (input) { input.value = value; if (focused) input.focus({ preventScroll: true }); }
+        });
+    }
+
+    window.lkP = (id) => {
+        if(!currentUser) return alert("Like garna login garnuhos.");
+        runTransaction(ref(db, `posts/${id}/likes`), c => (c || 0) + 1);
+    }
+    window.delP = (id) => { if(confirm("Post delete garne?")) remove(ref(db, `posts/${id}`)); };
+    window.editP = id => {
+      const p = allPostsData.find(x => x.id === id);
+      const v = prompt("Post edit garnuhos:", p?.text || "");
+      if (v !== null) update(ref(db, `posts/${id}`), { text: v }).catch(err => alert(err.message));
+    };
+    window.delC = (pid, cid) => { if (confirm("Comment delete garne?")) remove(ref(db, `posts/${pid}/comments/${cid}`)); };
+    window.adC = (id) => {
+      if(!currentUser) return alert("Comment garna login garnuhos.");
+      const v = document.getElementById(`cinp-${id}`).value;
+      if(v.trim()) {
+          push(ref(db, `posts/${id}/comments`), { user: currentUser.displayName, text: v });
+          document.getElementById(`cinp-${id}`).value = "";
+      }
+    };
+
+    document.getElementById('photoInput').addEventListener('change', (e) => {
+      const r = new FileReader();
+      r.onload = async (ev) => {
+        postImageBase64 = await compressImg(ev.target.result, 800);
+        document.getElementById('imgPrev').src = postImageBase64;
+        document.getElementById('imgPrev').style.display = 'block';
+      };
+      r.readAsDataURL(e.target.files[0]);
+    });
+
+    document.getElementById('profilePicInput').addEventListener('change', (e) => {
+      const r = new FileReader();
+      r.onload = async (ev) => {
+        const comp = await compressImg(ev.target.result, 200);
+        await update(ref(db, `users/${currentUser.uid}`), { avatar: comp });
+        alert("Profile picture update bhayo!");
+      };
+      r.readAsDataURL(e.target.files[0]);
+    });
+  </script>
+</body>
+</html>
